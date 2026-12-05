@@ -18,3 +18,7 @@ Edit the `PRODUCTS` list at the top of `script.js`. Each product has a name, tas
 ## How ordering works
 
 Customers choose varieties, pack sizes and quantities, then enter their name, phone and address. Pressing **Send order on WhatsApp** opens WhatsApp with the full order already typed out to +91-8247620741. No server or payment gateway is needed.
+
+## Product photos
+
+Each product card shows `assets/products/<id>.jpg`, where `<id>` is the product's `id` in `script.js`. The current photos come from Wikimedia Commons and Flickr under open licences, and their credits are listed in the site footer. To use your own photos, replace a file with a photo of the same name (about 640×480, landscape) and remove its line from the credits in `index.html`.

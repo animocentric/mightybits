@@ -3,6 +3,7 @@
    ------------------------------------------------------------
    To change products or prices, edit PRODUCTS below.
    Prices are in ₹ per pack, keyed by pack size.
+   Each product shows the photo assets/products/<id>.jpg.
    ============================================================ */
 
 const WHATSAPP_NUMBER = "918247620741"; // +91-8247620741, digits only
@@ -13,7 +14,6 @@ const PRODUCTS = [
     name: "Sunflower",
     taste: "Nutty, crunchy, juicy",
     goodFor: "Salads, wraps, snacking",
-    leaf: "#8cc63f", stem: "#e9e4c9",
     prices: { "50g": 100, "100g": 180, "200g": 300 },
   },
   {
@@ -21,7 +21,6 @@ const PRODUCTS = [
     name: "Pea Shoots",
     taste: "Sweet, fresh, like garden peas",
     goodFor: "Stir-fries, salads, smoothies",
-    leaf: "#5dae3c", stem: "#cfe8b0",
     prices: { "50g": 100, "100g": 180, "200g": 300 },
   },
   {
@@ -29,7 +28,6 @@ const PRODUCTS = [
     name: "Pink Radish",
     taste: "Peppery, bold, a little spicy",
     goodFor: "Sandwiches, tacos, chaat",
-    leaf: "#7cbf3a", stem: "#e86f9a",
     prices: { "50g": 100, "100g": 180, "200g": 300 },
   },
   {
@@ -37,7 +35,6 @@ const PRODUCTS = [
     name: "Broccoli",
     taste: "Mild, earthy, slightly bitter",
     goodFor: "Smoothies, omelettes, bowls",
-    leaf: "#4f9a3a", stem: "#d9ecd0",
     prices: { "50g": 115, "100g": 215, "200g": 360 },
   },
   {
@@ -45,7 +42,6 @@ const PRODUCTS = [
     name: "Mustard",
     taste: "Sharp, tangy, wasabi-like kick",
     goodFor: "Parathas, sandwiches, dals",
-    leaf: "#9ccc3c", stem: "#eef2c8",
     prices: { "50g": 100, "100g": 180, "200g": 300 },
   },
   {
@@ -53,7 +49,6 @@ const PRODUCTS = [
     name: "Red Amaranth",
     taste: "Mild, earthy, beautiful colour",
     goodFor: "Garnish, salads, raita",
-    leaf: "#b3245a", stem: "#e65a8c",
     prices: { "50g": 115, "100g": 215, "200g": 360 },
   },
   {
@@ -61,7 +56,6 @@ const PRODUCTS = [
     name: "Fenugreek (Methi)",
     taste: "Slightly bitter, aromatic",
     goodFor: "Theplas, curries, salads",
-    leaf: "#6db33f", stem: "#e3efc9",
     prices: { "50g": 100, "100g": 180, "200g": 300 },
   },
   {
@@ -69,7 +63,6 @@ const PRODUCTS = [
     name: "Basil",
     taste: "Sweet, aromatic, herby",
     goodFor: "Pasta, pizza, bruschetta",
-    leaf: "#3f8f2f", stem: "#cfe3c2",
     prices: { "50g": 135, "100g": 245, "200g": 420 },
   },
   {
@@ -77,7 +70,6 @@ const PRODUCTS = [
     name: "Wheatgrass",
     taste: "Grassy, fresh, sweet finish",
     goodFor: "Juices, shots, smoothies",
-    leaf: "#72c043", stem: "#e7f3d6",
     prices: { "50g": 100, "100g": 180, "200g": 300 },
   },
   {
@@ -85,7 +77,6 @@ const PRODUCTS = [
     name: "MightyBits Mix",
     taste: "A colourful blend of our favourites",
     goodFor: "Everything: salads, bowls, garnish",
-    leaf: "#8cc800", stem: "#e86f9a",
     prices: { "50g": 125, "100g": 230, "200g": 390 },
   },
 ];
@@ -100,23 +91,6 @@ const rupees = (n) => "₹" + n.toLocaleString("en-IN");
 const productById = (id) => PRODUCTS.find((p) => p.id === id);
 const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-function sproutSvg(leaf, stem) {
-  return `
-  <svg viewBox="0 0 120 90" aria-hidden="true">
-    <ellipse cx="60" cy="82" rx="50" ry="6" fill="#5b3a21" opacity=".18"/>
-    ${[22, 42, 60, 78, 98].map((x, i) => {
-      const h = [38, 52, 60, 50, 40][i];
-      const tilt = [-10, -4, 0, 5, 11][i];
-      return `
-      <g transform="translate(${x} 82) rotate(${tilt})">
-        <path d="M0 0 C -2 -${h / 2} 2 -${h * 0.7} 0 -${h}" stroke="${stem}" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M0 -${h} C -14 -${h + 2} -20 -${h + 12} -18 -${h + 16} C -8 -${h + 16} -1 -${h + 8} 0 -${h}Z" fill="${leaf}"/>
-        <path d="M0 -${h} C 14 -${h + 2} 20 -${h + 12} 18 -${h + 16} C 8 -${h + 16} 1 -${h + 8} 0 -${h}Z" fill="${leaf}" opacity=".85"/>
-      </g>`;
-    }).join("")}
-  </svg>`;
-}
 
 /* ---------- cart state ---------- */
 // cart: array of { id, size, qty }
@@ -159,7 +133,7 @@ function renderProducts() {
   const grid = $("#product-grid");
   grid.innerHTML = PRODUCTS.map((p) => `
     <article class="product" data-id="${p.id}">
-      <div class="product-art">${sproutSvg(p.leaf, p.stem)}</div>
+      <div class="product-art"><img src="assets/products/${p.id}.jpg" alt="${escapeHtml(p.name)} microgreens" width="640" height="480" loading="lazy" /></div>
       <div class="product-body">
         <h3>${escapeHtml(p.name)}</h3>
         <p class="product-taste">${escapeHtml(p.taste)}</p>
