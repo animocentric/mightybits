@@ -140,6 +140,15 @@ p { margin: 0; }
 .steps h3 { font-size: 1.2rem; margin-bottom: 6px; }
 .steps p { color: var(--muted); }
 
+/* ---------- health note ---------- */
+.caution-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.caution-grid li { background: var(--white); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+.caution-grid h3 { font-size: 1.12rem; color: var(--green-800); }
+.caution-grid p { color: var(--muted); font-size: .96rem; }
+.caution-grid .caution-tag { margin-top: auto; padding: 8px 12px; border-radius: 10px; background: var(--lime-soft); color: var(--ink); font-size: .85rem; font-weight: 700; }
+.caution-note { margin-top: 28px; max-width: 720px; color: var(--muted); font-size: .95rem; }
+.form-hint a { color: var(--green-800); font-weight: 700; }
+
 /* ---------- shop ---------- */
 .shop-layout { display: grid; grid-template-columns: 1fr 360px; gap: 32px; align-items: start; }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
