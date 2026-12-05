@@ -14,7 +14,7 @@ const PRODUCTS = [
     taste: "Nutty, crunchy, juicy",
     goodFor: "Salads, wraps, snacking",
     leaf: "#8cc63f", stem: "#e9e4c9",
-    prices: { "50g": 60, "100g": 110, "200g": 200 },
+    prices: { "50g": 100, "100g": 180, "200g": 300 },
   },
   {
     id: "pea",
@@ -22,7 +22,7 @@ const PRODUCTS = [
     taste: "Sweet, fresh, like garden peas",
     goodFor: "Stir-fries, salads, smoothies",
     leaf: "#5dae3c", stem: "#cfe8b0",
-    prices: { "50g": 60, "100g": 110, "200g": 200 },
+    prices: { "50g": 100, "100g": 180, "200g": 300 },
   },
   {
     id: "radish",
@@ -30,7 +30,7 @@ const PRODUCTS = [
     taste: "Peppery, bold, a little spicy",
     goodFor: "Sandwiches, tacos, chaat",
     leaf: "#7cbf3a", stem: "#e86f9a",
-    prices: { "50g": 60, "100g": 110, "200g": 200 },
+    prices: { "50g": 100, "100g": 180, "200g": 300 },
   },
   {
     id: "broccoli",
@@ -38,7 +38,7 @@ const PRODUCTS = [
     taste: "Mild, earthy, slightly bitter",
     goodFor: "Smoothies, omelettes, bowls",
     leaf: "#4f9a3a", stem: "#d9ecd0",
-    prices: { "50g": 70, "100g": 130, "200g": 240 },
+    prices: { "50g": 115, "100g": 215, "200g": 360 },
   },
   {
     id: "mustard",
@@ -46,7 +46,7 @@ const PRODUCTS = [
     taste: "Sharp, tangy, wasabi-like kick",
     goodFor: "Parathas, sandwiches, dals",
     leaf: "#9ccc3c", stem: "#eef2c8",
-    prices: { "50g": 60, "100g": 110, "200g": 200 },
+    prices: { "50g": 100, "100g": 180, "200g": 300 },
   },
   {
     id: "amaranth",
@@ -54,7 +54,7 @@ const PRODUCTS = [
     taste: "Mild, earthy, beautiful colour",
     goodFor: "Garnish, salads, raita",
     leaf: "#b3245a", stem: "#e65a8c",
-    prices: { "50g": 70, "100g": 130, "200g": 240 },
+    prices: { "50g": 115, "100g": 215, "200g": 360 },
   },
   {
     id: "fenugreek",
@@ -62,7 +62,7 @@ const PRODUCTS = [
     taste: "Slightly bitter, aromatic",
     goodFor: "Theplas, curries, salads",
     leaf: "#6db33f", stem: "#e3efc9",
-    prices: { "50g": 60, "100g": 110, "200g": 200 },
+    prices: { "50g": 100, "100g": 180, "200g": 300 },
   },
   {
     id: "basil",
@@ -70,7 +70,7 @@ const PRODUCTS = [
     taste: "Sweet, aromatic, herby",
     goodFor: "Pasta, pizza, bruschetta",
     leaf: "#3f8f2f", stem: "#cfe3c2",
-    prices: { "50g": 80, "100g": 150, "200g": 280 },
+    prices: { "50g": 135, "100g": 245, "200g": 420 },
   },
   {
     id: "wheatgrass",
@@ -78,7 +78,7 @@ const PRODUCTS = [
     taste: "Grassy, fresh, sweet finish",
     goodFor: "Juices, shots, smoothies",
     leaf: "#72c043", stem: "#e7f3d6",
-    prices: { "50g": 60, "100g": 110, "200g": 200 },
+    prices: { "50g": 100, "100g": 180, "200g": 300 },
   },
   {
     id: "mix",
@@ -86,7 +86,7 @@ const PRODUCTS = [
     taste: "A colourful blend of our favourites",
     goodFor: "Everything: salads, bowls, garnish",
     leaf: "#8cc800", stem: "#e86f9a",
-    prices: { "50g": 75, "100g": 140, "200g": 260 },
+    prices: { "50g": 125, "100g": 230, "200g": 390 },
   },
 ];
 
