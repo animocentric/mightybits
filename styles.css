@@ -235,13 +235,47 @@ p { margin: 0; }
 .contact-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
 .video-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--green-900); box-shadow: 0 20px 50px rgba(0, 0, 0, .25); }
-.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* growing animation: one 12s loop. Base styles are the final frame (shown when motion is reduced). */
+.grow-anim text { font-family: var(--font); }
+.grow-anim .k { fill: #8cc800; font-size: 18px; font-weight: 800; }
+.grow-anim .t { fill: #fff; font-size: 32px; font-weight: 900; }
+.grow-anim .tt { fill: #fff; font-size: 42px; font-weight: 900; }
+.grow-anim .ct { fill: #fff; font-size: 17px; font-weight: 700; }
+.grow-anim .sp, .grow-anim .lf, .grow-anim .chip, .grow-anim .tag { transform-box: fill-box; }
+.grow-anim .sp { transform-origin: 50% 100%; }
+.grow-anim .lf.l { transform-origin: 100% 100%; }
+.grow-anim .lf.r { transform-origin: 0% 100%; }
+.grow-anim .seed, .grow-anim .drop, .grow-anim .lbl, .grow-anim .chip { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .grow-anim * { animation-duration: 12s; animation-iteration-count: infinite; animation-fill-mode: both; animation-delay: var(--d, 0s); }
+  .grow-anim .sp { animation-name: mg-sprout; animation-timing-function: ease-out; }
+  .grow-anim .lf.l { animation-name: mg-leaf-l; }
+  .grow-anim .lf.r { animation-name: mg-leaf-r; }
+  .grow-anim .seed { animation-name: mg-seed; }
+  .grow-anim .drop { animation-name: mg-drop; animation-timing-function: ease-in; }
+  .grow-anim .l1 { animation-name: mg-l1; }
+  .grow-anim .l2 { animation-name: mg-l2; }
+  .grow-anim .l3 { animation-name: mg-l3; }
+  .grow-anim .chip { animation-name: mg-chip; }
+  .grow-anim .tag { animation-name: mg-tag; }
+}
+@keyframes mg-sprout { 0% { transform: scale(.03); opacity: 0; } 6% { opacity: 1; } 14% { transform: scale(.03); } 46% { transform: scale(1); } 95% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes mg-leaf-l { 0%, 30% { transform: rotate(60deg); } 52%, 100% { transform: rotate(0); } }
+@keyframes mg-leaf-r { 0%, 30% { transform: rotate(-60deg); } 52%, 100% { transform: rotate(0); } }
+@keyframes mg-seed { 0% { opacity: 0; } 4%, 22% { opacity: 1; } 36%, 100% { opacity: 0; } }
+@keyframes mg-drop { 0%, 6% { transform: translateY(-70px); opacity: 0; } 9% { opacity: 1; } 16%, 100% { transform: translateY(0); opacity: 0; } }
+@keyframes mg-l1 { 0%, 3% { opacity: 0; } 6%, 21% { opacity: 1; } 24%, 100% { opacity: 0; } }
+@keyframes mg-l2 { 0%, 25% { opacity: 0; } 28%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }
+@keyframes mg-l3 { 0%, 48% { opacity: 0; } 51%, 71% { opacity: 1; } 74%, 100% { opacity: 0; } }
+@keyframes mg-chip { 0%, 50% { opacity: 0; transform: translateX(24px); } 55%, 70% { opacity: 1; transform: translateX(0); } 74%, 100% { opacity: 0; transform: translateX(0); } }
+@keyframes mg-tag { 0%, 75% { opacity: 0; transform: translateY(10px); } 79%, 94% { opacity: 1; transform: translateY(0); } 98%, 100% { opacity: 0; transform: translateY(0); } }
+@media (max-width: 520px) { .grow-anim .chip { display: none; } }
 .video-copy h2 { margin-top: 6px; }
 .why-list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; color: #d7ead9; }
 .why-list li { padding-left: 22px; position: relative; }
 .why-list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--lime); }
 .why-list strong { color: var(--white); }
-.video-credit { margin-top: 16px; font-size: .82rem; color: #a9c4ae; }
 @media (max-width: 820px) { .video-grid { grid-template-columns: 1fr; gap: 28px; } }
 .contact-lead { color: #d7ead9; font-size: 1.1rem; margin-top: 14px; max-width: 46ch; }
 .contact-cards { display: grid; gap: 16px; }
