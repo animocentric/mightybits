@@ -2,6 +2,7 @@
    MightyBits — product list, cart and WhatsApp ordering
    ------------------------------------------------------------
    To change products or prices, edit PRODUCTS below.
+   Subscription plans are in PLANS, further down.
    Prices are in ₹ per pack, keyed by pack size.
    Each product shows the photo assets/products/<id>.jpg.
    ============================================================ */
@@ -293,6 +294,84 @@ waSend.addEventListener("click", (e) => {
   waSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 });
 
+/* ---------- weekly subscription ---------- */
+// One 100 g box delivered each week. Prices exclude delivery, which depends on
+// location and is confirmed on WhatsApp. "boxes" is the number of weekly deliveries.
+const SUB_BOX = "100g";
+const PLANS = [
+  { id: "1m", name: "Monthly",  months: 1, boxes: 4,  price: 999 },
+  { id: "3m", name: "3 months", months: 3, boxes: 13, price: 2999, badge: "Most popular" },
+  { id: "6m", name: "6 months", months: 6, boxes: 26, price: 5999 },
+];
+const DEFAULT_PLAN = "3m";
+const ROTATE = "Rotate weekly (a different variety each week)";
+
+const subForm = $("#sub-form");
+const subSend = $("#sub-send");
+const planById = (id) => PLANS.find((p) => p.id === id);
+const selectedPlan = () => planById(new FormData(subForm).get("plan")) || planById(DEFAULT_PLAN);
+
+function renderPlans() {
+  $("#plan-grid").innerHTML = PLANS.map((p) => `
+    <label class="plan">
+      <input type="radio" name="plan" value="${p.id}" ${p.id === DEFAULT_PLAN ? "checked" : ""} />
+      <span class="plan-card">
+        ${p.badge ? `<span class="plan-badge">${escapeHtml(p.badge)}</span>` : ""}
+        <span class="plan-name">${escapeHtml(p.name)}</span>
+        <span class="plan-price">${rupees(p.price)}</span>
+        <span class="plan-meta">${p.boxes} weekly boxes · ${SUB_BOX} each</span>
+        <span class="plan-per">about ${rupees(Math.round(p.price / p.boxes))} a box</span>
+        <span class="plan-note">+ delivery</span>
+      </span>
+    </label>`).join("");
+
+  $("#sub-greens").innerHTML = [ROTATE, ...PRODUCTS.map((p) => p.name)]
+    .map((n) => `<option>${escapeHtml(n)}</option>`).join("");
+
+  subForm.addEventListener("change", updateSubSummary);
+  subForm.addEventListener("submit", (e) => { e.preventDefault(); subSend.click(); });
+  updateSubSummary();
+}
+
+function updateSubSummary() {
+  const p = selectedPlan();
+  $("#sub-summary").innerHTML =
+    `<strong>${escapeHtml(p.name)}</strong>: ${p.boxes} boxes of ${SUB_BOX}, ${rupees(p.price)} + delivery`;
+}
+
+subSend.addEventListener("click", (e) => {
+  const err = $("#sub-error");
+  const data = Object.fromEntries(new FormData(subForm).entries());
+  Object.keys(data).forEach((k) => (data[k] = String(data[k]).trim()));
+
+  if (!data.name || !data.phone || !data.address || !data.area) {
+    e.preventDefault();
+    err.textContent = "Please fill in your name, phone number, delivery address and area/PIN code.";
+    return;
+  }
+  err.textContent = "";
+
+  const p = selectedPlan();
+  const message = [
+    "Hi MightyBits! I'd like to start a weekly subscription:",
+    "",
+    `Plan: ${p.name} (${p.boxes} weekly boxes of ${SUB_BOX})`,
+    `Price: ${rupees(p.price)} + delivery charges`,
+    `Greens: ${data.greens}`,
+    `Preferred delivery day: ${data.day}`,
+    "",
+    `Name: ${data.name}`,
+    `Phone: ${data.phone}`,
+    `Address: ${data.address}`,
+    `Area / PIN: ${data.area}`,
+    data.notes ? `Notes: ${data.notes}` : null,
+    "",
+    "Please confirm the delivery charge for my area.",
+  ].filter((x) => x !== null).join("\n");
+
+  subSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+});
+
 /* ---------- toast ---------- */
 let toastTimer;
 function showToast(text) {
@@ -321,3 +400,4 @@ nav.addEventListener("click", (e) => {
 $("#year").textContent = new Date().getFullYear();
 renderProducts();
 renderCart();
+renderPlans();

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
 
@@ -23,6 +23,7 @@
       <nav class="nav" id="nav">
         <a href="#about">Microgreens</a>
         <a href="#how">How we grow</a>
+        <a href="#subscribe">Subscribe</a>
         <a href="#shop">Order</a>
         <a href="#health">Health note</a>
         <a href="#contact">Contact</a>
@@ -51,7 +52,7 @@
           </p>
           <div class="hero-actions">
             <a href="#shop" class="btn btn-primary">Order microgreens</a>
-            <a href="#about" class="btn btn-ghost">What are microgreens?</a>
+            <a href="#subscribe" class="btn btn-ghost">Weekly subscription</a>
           </div>
         </div>
         <div class="hero-art">
@@ -223,6 +224,65 @@
       </div>
     </section>
 
+    <!-- Subscribe -->
+    <section class="section section-tint" id="subscribe">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Weekly subscription</p>
+          <h2>Fresh greens at your door, every week</h2>
+          <p class="section-sub">One 100 g box of freshly harvested microgreens, delivered once a week. That's enough for one person for the whole week.</p>
+        </div>
+
+        <form class="sub-layout" id="sub-form" novalidate>
+          <div class="plan-grid" id="plan-grid" role="radiogroup" aria-label="Subscription plan"><!-- filled by script.js --></div>
+
+          <div class="sub-details">
+            <ul class="sub-perks">
+              <li><strong>100 g every week.</strong> Harvested close to delivery, enough for one person for the week.</li>
+              <li><strong>Your choice of greens.</strong> Pick one favourite, or let us rotate a different variety each week.</li>
+              <li><strong>Delivery charges extra.</strong> They depend on your location; we'll confirm them on WhatsApp before you pay.</li>
+            </ul>
+
+            <div class="sub-form order-form">
+              <h3>Start your subscription</h3>
+              <p class="sub-summary" id="sub-summary"></p>
+              <label>Greens
+                <select name="greens" id="sub-greens"></select>
+              </label>
+              <label>Preferred delivery day
+                <select name="day">
+                  <option>Any day</option>
+                  <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                  <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+                </select>
+              </label>
+              <label>Your name
+                <input type="text" name="name" required autocomplete="name" />
+              </label>
+              <label>Phone number
+                <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" />
+              </label>
+              <label>Delivery address
+                <textarea name="address" rows="2" required autocomplete="street-address"></textarea>
+              </label>
+              <label>Area and PIN code <span class="optional">(for delivery charges)</span>
+                <input type="text" name="area" required autocomplete="postal-code" placeholder="Locality, PIN code" />
+              </label>
+              <label>Notes <span class="optional">(optional)</span>
+                <input type="text" name="notes" placeholder="Start date, delivery time, etc." />
+              </label>
+              <p class="form-error" id="sub-error" role="alert"></p>
+              <a href="https://wa.me/918247620741" id="sub-send" class="btn btn-whatsapp btn-block" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+                Subscribe on WhatsApp
+              </a>
+              <p class="form-hint">We'll confirm your delivery charge, start date and payment on WhatsApp. Please read our <a href="#health">health note</a> first.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
     <!-- Shop -->
     <section class="section" id="shop">
       <div class="container">
@@ -368,6 +428,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
