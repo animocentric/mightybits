@@ -283,7 +283,7 @@ waSend.addEventListener("click", (e) => {
     "",
     ...lines,
     "",
-    `Estimated total: ${rupees(total)}`,
+    `Estimated total: ${rupees(total)} + delivery charges`,
     "",
     `Name: ${data.name}`,
     `Phone: ${data.phone}`,
@@ -295,8 +295,8 @@ waSend.addEventListener("click", (e) => {
 });
 
 /* ---------- weekly subscription ---------- */
-// One 100 g box delivered each week. Prices exclude delivery, which depends on
-// location and is confirmed on WhatsApp. "boxes" is the number of weekly deliveries.
+// One 100 g box delivered each week. Delivery is free for subscriptions
+// (single orders pay delivery by location). "boxes" is the number of weekly deliveries.
 const SUB_BOX = "100g";
 const PLANS = [
   { id: "1m", name: "Monthly",  months: 1, boxes: 4,  price: 999 },
@@ -321,7 +321,7 @@ function renderPlans() {
         <span class="plan-price">${rupees(p.price)}</span>
         <span class="plan-meta">${p.boxes} weekly boxes · ${SUB_BOX} each</span>
         <span class="plan-per">about ${rupees(Math.round(p.price / p.boxes))} a box</span>
-        <span class="plan-note">+ delivery</span>
+        <span class="plan-note">Free delivery</span>
       </span>
     </label>`).join("");
 
@@ -336,7 +336,7 @@ function renderPlans() {
 function updateSubSummary() {
   const p = selectedPlan();
   $("#sub-summary").innerHTML =
-    `<strong>${escapeHtml(p.name)}</strong>: ${p.boxes} boxes of ${SUB_BOX}, ${rupees(p.price)} + delivery`;
+    `<strong>${escapeHtml(p.name)}</strong>: ${p.boxes} boxes of ${SUB_BOX}, ${rupees(p.price)}, free delivery`;
 }
 
 subSend.addEventListener("click", (e) => {
@@ -356,7 +356,7 @@ subSend.addEventListener("click", (e) => {
     "Hi MightyBits! I'd like to start a weekly subscription:",
     "",
     `Plan: ${p.name} (${p.boxes} weekly boxes of ${SUB_BOX})`,
-    `Price: ${rupees(p.price)} + delivery charges`,
+    `Price: ${rupees(p.price)} (free delivery)`,
     `Greens: ${data.greens}`,
     `Preferred delivery day: ${data.day}`,
     "",
@@ -365,8 +365,6 @@ subSend.addEventListener("click", (e) => {
     `Address: ${data.address}`,
     `Area / PIN: ${data.area}`,
     data.notes ? `Notes: ${data.notes}` : null,
-    "",
-    "Please confirm the delivery charge for my area.",
   ].filter((x) => x !== null).join("\n");
 
   subSend.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

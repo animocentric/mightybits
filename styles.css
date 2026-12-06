@@ -213,6 +213,7 @@ p { margin: 0; }
 .cart-line-info span { color: var(--muted); font-size: .85rem; }
 .cart-line-total { font-weight: 800; min-width: 58px; text-align: right; }
 .cart-empty { color: var(--muted); padding: 8px 0 4px; }
+.cart-total .optional { font-weight: 600; color: var(--muted); font-size: .85rem; }
 .cart-total { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 4px; font-weight: 700; }
 .cart-total strong { font-size: 1.4rem; color: var(--green-800); font-weight: 900; }
 
