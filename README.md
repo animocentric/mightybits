@@ -115,6 +115,27 @@ Environment: see `.env.example`. In production set `NODE_ENV=production`, `APP_U
 mightybits.in domain in Resend), and the R2 variables. The farm app must keep running, because its scheduler creates the weekly
 subscription orders.
 
+### Product listing from the original mightybits.in
+
+The 10 greens of the original site (Sunflower, Pea Shoots, Pink Radish, Broccoli, Mustard, Red Amaranth,
+Fenugreek (Methi), Basil, Wheatgrass, MightyBits Mix), with their taste notes, 50/100/200 g prices, photo credits
+and the 1/3/6-month plans, are in `backend/src/db/live-catalog.ts`.
+
+- **First start on a database without store products** imports them automatically. Missing farm crops, varieties,
+  pack sizes and prices are created, so the products appear in the farm administration app (Catalogue / Prices).
+- **The server also copies the site's photos and logo files into storage** (R2) on start-up, under `shop/products/…`
+  and `shop/brand/…`. Files that are already there are skipped.
+- To re-run the import on demand, use `npm run import:live`. Options:
+  - `--files-only`: only copy the files.
+  - `--no-files`: only update the database.
+  - `--keep-farm-prices`: don't overwrite existing farm prices.
+  - `--keep-others`: don't hide other store products.
+  - `--products-only`: leave plans and site texts alone.
+
+**Shared R2 bucket.** The store can use the farm app's bucket. It only reads and writes keys under `shop/`, and the
+farm app's files are stored as `YYYY-MM/<random>`, so the two never collide. The R2 API token needs **Object Read
+& Write** on that bucket.
+
 ## Payments
 
 There is no online card gateway yet. Checkout offers cash on delivery and UPI (customer pays to the UPI ID set in

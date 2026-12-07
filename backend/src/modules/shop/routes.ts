@@ -12,7 +12,7 @@ import { layout, sendMailQuietly } from '../../lib/mail.js';
 import { requireCustomer } from '../../middleware/auth.js';
 import { deliverySlots, listPlans, listProducts } from './catalog.js';
 import { placeOrder, quote } from './orders.js';
-import { createSubscription, subscriptionPreview, subscriptionWeekdayOptions } from './subscriptions.js';
+import { createSubscription, greensOptions, subscriptionPreview, subscriptionWeekdayOptions } from './subscriptions.js';
 
 export const addressSchema = z.object({
   name: z.string().trim().min(2).max(120),
@@ -60,13 +60,13 @@ shop.get('/products/:slug', async (req, res) => {
 });
 
 shop.get('/plans', async (_req, res) => {
-  res.json({ plans: await listPlans({ publicOnly: true }), weekdays: await subscriptionWeekdayOptions() });
+  res.json({ plans: await listPlans({ publicOnly: true }), weekdays: await subscriptionWeekdayOptions(), greens: await greensOptions() });
 });
 
 shop.get('/plans/:slug', async (req, res) => {
   const [p] = await listPlans({ publicOnly: true, slug: String(req.params.slug) });
   if (!p) throw notFound('Plan');
-  res.json({ plan: p, weekdays: await subscriptionWeekdayOptions() });
+  res.json({ plan: p, weekdays: await subscriptionWeekdayOptions(), greens: await greensOptions() });
 });
 
 shop.get('/plans/:id/preview', async (req, res) => {
@@ -85,7 +85,7 @@ shop.post('/quote', async (req, res) => {
 shop.post('/checkout', orderLimiter, requireCustomer, async (req, res) => {
   const body = z.object({
     items: cartSchema, delivery_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), delivery_window: z.string().max(60).optional().nullable(),
-    address: addressSchema, payment_method: z.string().min(2).max(40), notes: z.string().max(500).optional().nullable(), save_address: z.boolean().optional(),
+    address: addressSchema, payment_method: z.string().min(2).max(40), notes: z.string().max(500).optional().nullable(), save_address: z.boolean().optional(), greens_choice: z.string().regex(/^(rotate|product:\d+)$/).optional().nullable(),
   }).parse(req.body);
   const order = await placeOrder({ ...body, shop_customer_id: req.customer!.id, contact_email: req.customer!.email, channel: 'website' });
   if (body.save_address) await saveAddressIfNew(req.customer!.id, body.address);
@@ -95,7 +95,7 @@ shop.post('/checkout', orderLimiter, requireCustomer, async (req, res) => {
 shop.post('/subscribe', orderLimiter, requireCustomer, async (req, res) => {
   const body = z.object({
     plan_id: z.number().int().positive(), delivery_weekday: z.number().int().min(1).max(7), delivery_window: z.string().max(60).optional().nullable(),
-    address: addressSchema, payment_method: z.string().min(2).max(40), notes: z.string().max(500).optional().nullable(), save_address: z.boolean().optional(),
+    address: addressSchema, payment_method: z.string().min(2).max(40), notes: z.string().max(500).optional().nullable(), save_address: z.boolean().optional(), greens_choice: z.string().regex(/^(rotate|product:\d+)$/).optional().nullable(),
   }).parse(req.body);
   const sub = await createSubscription({ ...body, shop_customer_id: req.customer!.id, channel: 'website' });
   if (body.save_address) await saveAddressIfNew(req.customer!.id, body.address);

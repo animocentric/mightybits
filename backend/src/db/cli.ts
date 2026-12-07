@@ -1,6 +1,8 @@
 import { db } from './knex.js';
 import { migrateLatest, migrateRollback } from './migrate.js';
 import { seedShop } from './seed.js';
+import { copyLiveFiles, importLiveCatalog } from './live-catalog.js';
+import { storage } from '../lib/storage.js';
 
 const cmd = process.argv[2];
 try {
@@ -13,8 +15,20 @@ try {
   } else if (cmd === 'seed') {
     await migrateLatest(db);
     console.log(await seedShop(db));
+  } else if (cmd === 'import-live') {
+    // Copies mightybits.in photos/brand files to storage (R2) and imports its product listing.
+    const has = (f: string) => process.argv.includes(f);
+    if (!has('--no-files')) {
+      console.log(`Copying files from mightybits.in to ${storage.name} storage…`);
+      await copyLiveFiles(storage, { force: has('--force-files'), log: console.log });
+    }
+    if (!has('--files-only')) {
+      await migrateLatest(db);
+      const s = await importLiveCatalog(db, { overwritePrices: !has('--keep-farm-prices'), hideOthers: !has('--keep-others'), updatePlansAndSettings: !has('--products-only'), log: console.log });
+      console.log('Imported:', s);
+    }
   } else {
-    console.log('Commands: migrate | rollback [--all] | seed');
+    console.log('Commands: migrate | rollback [--all] | seed | import-live [--files-only | --no-files] [--force-files] [--keep-farm-prices] [--keep-others] [--products-only]');
   }
 } catch (e) {
   console.error(e);

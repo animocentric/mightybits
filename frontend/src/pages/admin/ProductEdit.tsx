@@ -11,7 +11,7 @@ import ImageUpload from './ImageUpload';
 import { PageHeader } from './AdminApp';
 
 interface V { id?: number; label: string; weight_g: number | ''; price: number | ''; mrp: number | '' | null; max_per_order: number; is_active: boolean; sort_order: number }
-const blank = { name: '', slug: '', variety_id: 0, short_description: '', description: '', highlights: [] as string[], how_to_use: '', image_key: null as string | null, image_url: null as string | null, badge: '', is_active: true, is_featured: false, sort_order: 0, variants: [{ label: '100 g', weight_g: 100, price: 110, mrp: null, max_per_order: 10, is_active: true, sort_order: 0 }] as V[] };
+const blank = { name: '', slug: '', variety_id: 0, short_description: '', description: '', highlights: [] as string[], how_to_use: '', taste: '', good_for: '', image_credit: '', image_key: null as string | null, image_url: null as string | null, badge: '', is_active: true, is_featured: false, sort_order: 0, variants: [{ label: '100 g', weight_g: 100, price: 110, mrp: null, max_per_order: 10, is_active: true, sort_order: 0 }] as V[] };
 
 export default function ProductEdit() {
   const { id } = useParams();
@@ -22,7 +22,7 @@ export default function ProductEdit() {
   const { data: p, isLoading } = useQuery({ queryKey: ['admin', 'product', id], queryFn: () => api.get<{ product: Product }>(`/admin/products/${id}`).then((r) => r.product), enabled: !isNew });
   const [f, setF] = useState(blank);
   useEffect(() => {
-    if (p) setF({ ...p, slug: p.slug, short_description: p.short_description ?? '', description: p.description ?? '', how_to_use: p.how_to_use ?? '', badge: p.badge ?? '', variants: p.variants.map((v) => ({ ...v })) });
+    if (p) setF({ ...p, slug: p.slug, short_description: p.short_description ?? '', description: p.description ?? '', how_to_use: p.how_to_use ?? '', taste: p.taste ?? '', good_for: p.good_for ?? '', image_credit: p.image_credit ?? '', badge: p.badge ?? '', variants: p.variants.map((v) => ({ ...v })) });
   }, [p]);
   useEffect(() => { if (isNew && varieties?.length && !f.variety_id) setF((x) => ({ ...x, variety_id: varieties[0].id })); }, [isNew, varieties, f.variety_id]);
   const save = useMutation({
@@ -53,6 +53,8 @@ export default function ProductEdit() {
               <Select value={f.variety_id} onChange={(e) => setF({ ...f, variety_id: Number(e.target.value) })}>{varieties?.map((v) => <option key={v.id} value={v.id}>{v.crop_name} · {v.name}</option>)}</Select>
             </Field>
             <Field label="Web address" hint={`mightybits.in/shop/${f.slug || '(from name)'}`}><Input value={f.slug} onChange={(e) => setF({ ...f, slug: e.target.value })} placeholder="auto" /></Field>
+            <Field label="Taste" hint="e.g. Nutty, crunchy, juicy"><Input maxLength={160} value={f.taste} onChange={(e) => setF({ ...f, taste: e.target.value })} /></Field>
+            <Field label="Great for" hint="e.g. Salads, wraps, snacking"><Input maxLength={160} value={f.good_for} onChange={(e) => setF({ ...f, good_for: e.target.value })} /></Field>
             <Field label="Short description" className="sm:col-span-2"><Input maxLength={255} value={f.short_description} onChange={(e) => setF({ ...f, short_description: e.target.value })} /></Field>
             <Field label="Description" className="sm:col-span-2"><Textarea rows={5} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></Field>
             <Field label="Highlights" hint="One per line, e.g. 'Rich in vitamin K'" className="sm:col-span-2"><Textarea value={f.highlights.join('\n')} onChange={(e) => setF({ ...f, highlights: e.target.value.split('\n') })} /></Field>
@@ -79,6 +81,7 @@ export default function ProductEdit() {
           <Card className="space-y-3 p-5">
             <h2 className="font-sans font-semibold">Photo</h2>
             <ImageUpload value={f.image_key} url={f.image_url} onChange={(key, url) => setF({ ...f, image_key: key, image_url: url })} />
+            <Field label="Photo credit" hint="Only for photos you didn't take, e.g. 'Photo by Pannet, CC BY 4.0'. Listed on the Photo credits page."><Input maxLength={255} value={f.image_credit} onChange={(e) => setF({ ...f, image_credit: e.target.value })} /></Field>
           </Card>
           <Card className="space-y-3 p-5">
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="size-4 accent-leaf" checked={f.is_active} onChange={(e) => setF({ ...f, is_active: e.target.checked })} />Show on website</label>

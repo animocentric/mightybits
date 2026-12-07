@@ -9,6 +9,7 @@
     "start": "node dist/server.js",
     "migrate": "tsx src/db/cli.ts migrate",
     "seed": "tsx src/db/cli.ts seed",
+    "import:live": "tsx src/db/cli.ts import-live",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

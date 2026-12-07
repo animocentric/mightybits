@@ -34,20 +34,22 @@ export interface SubscriptionSettings {
   /** Farm scheduler creates each weekly order this many days before delivery. */
   order_lead_days: number;
   payment_methods: string[];
+  /** Pack weight of the weekly box when the subscriber picks their greens (favourite or rotation). */
+  box_weight_g: number;
 }
 
 export const DEFAULT_SHOP_SETTINGS = {
   store: {
-    name: 'MightyBits', tagline: 'Living nutrition, harvested this week', email: 'hello@mightybits.in', phone: '8247620741', whatsapp: '918247620741',
+    name: 'MightyBits', tagline: 'Mighty in every byte', email: 'hello@mightybits.in', phone: '8247620741', whatsapp: '918247620741',
     address: '16-2-67/16, CBCID Colony, Kukatpally, Hyderabad 500085', instagram: '', logo_key: null,
   } as StoreSettings,
   home: {
-    hero_title: 'Microgreens, harvested for you this week',
-    hero_subtitle: 'Grown indoors in Kukatpally, cut on harvest day and delivered fresh across Hyderabad. Buy a pack or subscribe for a weekly box.',
+    hero_title: 'Mighty in every byte.',
+    hero_subtitle: 'Tiny greens with big flavour and serious nutrition. Grown in small batches and harvested fresh for your kitchen.',
     hero_image_key: null,
-    announcement: 'Free delivery on orders above ₹499 · Subscriptions delivered weekly',
-    about_title: 'Small greens, mighty nutrition',
-    about_text: 'Microgreens are young vegetable greens harvested 7–14 days after sowing. They carry concentrated flavour and nutrients. We grow every tray in a clean, controlled indoor farm with no pesticides, and track each batch from seed to your door.',
+    announcement: 'Weekly subscriptions with free delivery · Order on WhatsApp +91-8247620741',
+    about_title: 'Small leaves. Mighty goodness.',
+    about_text: 'Microgreens are the young seedlings of vegetables and herbs, harvested just 7–21 days after sprouting. At MightyBits we grow them in clean, indoor trays, from quality seed and filtered water, without chemical pesticides, and harvest close to delivery so they reach you crisp, living and full of flavour.',
   } as HomeSettings,
   pages: {
     about_heading: 'Growing mighty nutrition in the heart of Hyderabad',
@@ -60,7 +62,7 @@ export const DEFAULT_SHOP_SETTINGS = {
       { title: 'Fully traceable', text: 'Every batch is tracked from sowing to harvest to your order.' },
       { title: 'Local & sustainable', text: 'Grown in Kukatpally, delivered locally, minimal water use.' },
     ],
-    contact_intro: "Questions about our greens, bulk orders for your café or restaurant, or help with an order? We'd love to hear from you.",
+    contact_intro: 'Restaurants, cafés, gyms and families: message us for bulk or regular orders, or with any question about our greens.',
     hours: 'Mon–Sat · 8:00 AM – 7:00 PM',
     map_query: 'CBCID Colony, Kukatpally, Hyderabad 500085',
   } as PagesSettings,
@@ -72,7 +74,7 @@ export const DEFAULT_SHOP_SETTINGS = {
     ],
     upi_id: '', upi_name: 'MightyBits',
   } as PaymentSettings,
-  subscriptions: { weekdays: [6], start_lead_days: 2, order_lead_days: 2, payment_methods: ['upi', 'cash', 'bank_transfer'] } as SubscriptionSettings,
+  subscriptions: { weekdays: [1, 2, 3, 4, 5, 6, 7], start_lead_days: 2, order_lead_days: 2, payment_methods: ['upi', 'cash', 'bank_transfer'], box_weight_g: 100 } as SubscriptionSettings,
 };
 export type SettingKey = keyof typeof DEFAULT_SHOP_SETTINGS;
 export const SETTING_KEYS = Object.keys(DEFAULT_SHOP_SETTINGS) as SettingKey[];

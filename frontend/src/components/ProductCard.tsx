@@ -26,7 +26,8 @@ export default function ProductCard({ p }: { p: Product }) {
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div>
           <Link to={`/shop/${p.slug}`} className="font-display text-lg font-semibold leading-snug hover:text-leaf">{p.name}</Link>
-          {p.short_description && <p className="mt-1 line-clamp-2 text-sm text-ink-soft">{p.short_description}</p>}
+          {p.taste ? <p className="mt-1 text-sm font-medium text-leaf">{p.taste}</p> : p.short_description && <p className="mt-1 line-clamp-2 text-sm text-ink-soft">{p.short_description}</p>}
+          {p.good_for && <p className="mt-1 line-clamp-2 text-sm text-ink-soft"><span className="font-semibold text-ink">Great for:</span> {p.good_for}</p>}
         </div>
         <div className="flex flex-wrap gap-1.5">
           {active.map((x) => (

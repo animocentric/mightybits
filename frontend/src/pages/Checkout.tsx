@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { api, errMsg } from '@/lib/api';
@@ -88,6 +88,7 @@ export default function Checkout() {
           <div className="flex justify-between border-t border-line pt-3 text-lg font-bold"><span>Total</span><span>{inr(q?.total)}</span></div>
           {quote.error && <p className="text-sm text-danger">{errMsg(quote.error)}</p>}
           <Button size="lg" type="submit" className="w-full" loading={place.isPending} disabled={!q?.all_in_stock || !selDay}>Place order · {inr(q?.total)}</Button>
+          <p className="text-center text-xs text-ink-soft">Please read our <Link to="/health" className="font-semibold text-leaf hover:underline">health note</Link> before ordering.</p>
           <p className="text-center text-xs text-ink-soft">{method?.code === 'cash' ? 'Pay when your greens arrive.' : 'You can pay now by UPI or on delivery.'}</p>
         </Card>
       </div>

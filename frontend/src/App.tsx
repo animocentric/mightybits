@@ -15,6 +15,8 @@ import AccountLayout, { Orders, Subscriptions, Addresses, Profile } from './page
 import OrderDetail from './pages/account/OrderDetail';
 import NotFound from './pages/NotFound';
 import About from './pages/About';
+import Health from './pages/Health';
+import Credits from './pages/Credits';
 import Contact from './pages/Contact';
 
 // The store admin is a separate bundle, loaded only by staff.
@@ -28,6 +30,8 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="health" element={<Health />} />
+        <Route path="credits" element={<Credits />} />
         <Route path="shop" element={<Shop />} />
         <Route path="shop/:slug" element={<ProductPage />} />
         <Route path="subscriptions" element={<Plans />} />

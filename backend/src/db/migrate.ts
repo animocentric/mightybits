@@ -1,10 +1,12 @@
 import type { Knex } from 'knex';
 import * as m001 from './migrations/20261207_001_shop.js';
 import * as m002 from './migrations/20261207_002_messages.js';
+import * as m003 from './migrations/20261208_003_greens.js';
 
 const migrations: Record<string, { up: (k: Knex) => Promise<void>; down: (k: Knex) => Promise<void> }> = {
   '20261207_001_shop': m001,
   '20261207_002_messages': m002,
+  '20261208_003_greens': m003,
 };
 
 /** Static migration source so migrations work identically under tsx and compiled JS. */

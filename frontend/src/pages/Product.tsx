@@ -78,11 +78,18 @@ export default function ProductPage() {
             <a href={waLink(cfg?.store.whatsapp ?? '918247620741', `Hi MightyBits! I'd like to order ${p.name}${v ? ` (${v.label})` : ''}.`)} target="_blank" rel="noreferrer"><Button variant="whatsapp" size="sm"><WhatsAppIcon className="size-4" />Order on WhatsApp</Button></a>
             <Link to="/subscriptions"><Button variant="secondary" size="sm"><Repeat className="size-4" />Get it weekly</Button></Link>
           </div>
+          {(p.taste || p.good_for) && (
+            <dl className="grid gap-3 rounded-2xl bg-sage p-4 sm:grid-cols-2">
+              {p.taste && <div><dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">Taste</dt><dd className="mt-0.5 font-medium">{p.taste}</dd></div>}
+              {p.good_for && <div><dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">Great for</dt><dd className="mt-0.5 font-medium">{p.good_for}</dd></div>}
+            </dl>
+          )}
           {!!p.highlights.length && (
             <ul className="grid gap-2 sm:grid-cols-2">{p.highlights.map((h) => <li key={h} className="flex items-start gap-2 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-leaf" />{h}</li>)}</ul>
           )}
           {p.description && <div><h2 className="mb-2 text-xl font-semibold">About</h2><p className="whitespace-pre-line text-ink-soft">{p.description}</p></div>}
           {p.how_to_use && <div><h2 className="mb-2 text-xl font-semibold">How to enjoy</h2><p className="whitespace-pre-line text-ink-soft">{p.how_to_use}</p></div>}
+          <p className="text-xs text-ink-soft">Please read our <Link to="/health" className="font-semibold text-leaf underline-offset-2 hover:underline">health note</Link> before ordering.{p.image_credit ? <> Photo: {p.image_credit} (<Link to="/credits" className="hover:underline">credits</Link>).</> : null}</p>
         </div>
       </div>
     </div>

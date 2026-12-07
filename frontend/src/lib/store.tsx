@@ -6,7 +6,7 @@ import { api } from './api';
 export interface Variant { id: number; label: string; weight_g: number; price: number; mrp: number | null; max_per_order: number; is_active: boolean; available_qty: number; sort_order: number; pack_size_id: number | null }
 export interface Product {
   id: number; slug: string; name: string; variety_id: number; variety_name: string; crop_name: string; short_description: string | null; description: string | null;
-  highlights: string[]; how_to_use: string | null; image_key: string | null; image_url: string | null; badge: string | null; is_active: boolean; is_featured: boolean; sort_order: number;
+  highlights: string[]; how_to_use: string | null; taste: string | null; good_for: string | null; image_credit: string | null; image_key: string | null; image_url: string | null; badge: string | null; is_active: boolean; is_featured: boolean; sort_order: number;
   available_g: number; in_stock: boolean; next_harvest: string | null; price_from: number | null; variants: Variant[];
 }
 export interface PlanItem { id: number; variant_id: number; quantity: number; label: string; weight_g: number; price: number; product_name: string; product_slug: string; image_url: string | null; available: boolean }

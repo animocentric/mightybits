@@ -12,6 +12,7 @@
     "build:web": "npm run build --prefix frontend",
     "build:api": "npm run build --prefix backend",
     "start": "node server.js",
-    "seed": "node backend/dist/db/cli.js seed"
+    "seed": "node backend/dist/db/cli.js seed",
+    "import:live": "node backend/dist/db/cli.js import-live"
   }
 }

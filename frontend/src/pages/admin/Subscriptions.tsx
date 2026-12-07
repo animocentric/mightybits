@@ -68,7 +68,7 @@ function SubDetail({ id, onClose, onChanged }: { id: number; onClose: () => void
           <div className="flex flex-wrap gap-2"><Badge tone={TONE[s.status]}>{label(s.status)}</Badge><Badge tone={s.payment_status === 'paid' ? 'green' : 'amber'}>{s.payment_status} · {label(s.payment_method)}</Badge>{s.payment_reference && <Badge>Ref {s.payment_reference}</Badge>}</div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl bg-sage p-3"><p className="font-semibold">{s.customer_name}</p><p className="text-ink-soft">{s.customer_phone} · {s.customer_email}</p><p className="mt-1 whitespace-pre-line">{s.address_text}</p></div>
-            <div className="rounded-xl bg-sage p-3"><p>{inr(s.price)} · {s.plan_snapshot.deliveries} deliveries every <b>{s.weekday_name}</b>{s.delivery_window ? `, ${s.delivery_window}` : ''}</p><p className="mt-1 text-ink-soft">Box: {s.plan_snapshot.items.map((i: any) => `${i.product_name} ${i.label} × ${i.quantity}`).join(', ')}</p>{s.start_date && <p className="mt-1">{date(s.start_date)} → {date(s.end_date)}</p>}{s.notes && <p className="mt-1 italic">"{s.notes}"</p>}</div>
+            <div className="rounded-xl bg-sage p-3"><p>{inr(s.price)} · {s.plan_snapshot.deliveries} deliveries every <b>{s.weekday_name}</b>{s.delivery_window ? `, ${s.delivery_window}` : ''}</p><p className="mt-1 text-ink-soft">Box: {s.box_text}</p>{s.start_date && <p className="mt-1">{date(s.start_date)} → {date(s.end_date)}</p>}{s.notes && <p className="mt-1 italic">"{s.notes}"</p>}</div>
           </div>
           {s.status === 'pending_payment' && (
             <div className="space-y-3 rounded-xl border border-warn/30 bg-warn-soft/40 p-4">
@@ -109,9 +109,10 @@ function NewSub({ onClose, onCreated }: { onClose: () => void; onCreated: (id: n
   const { data: meta } = useQuery({ queryKey: ['admin', 'meta'], queryFn: () => api.get('/admin/meta') });
   const [customer, setCustomer] = useState<FarmCustomer | null>(null);
   const [address, setAddress] = useState<Address>(emptyAddress());
-  const [f, setF] = useState({ plan_id: 0, delivery_weekday: 0, payment_method: 'upi', notes: '' });
+  const [f, setF] = useState({ plan_id: 0, delivery_weekday: 0, payment_method: 'upi', notes: '', greens: 'rotate' });
+  const { data: greens } = useQuery({ queryKey: ['plans-public'], queryFn: () => api.get('/shop/plans').then((r) => r.greens as { box_label: string; products: { product_id: number; name: string }[] }) });
   const create = useMutation({
-    mutationFn: () => api.post('/admin/subscriptions', { customer_id: customer!.id, plan_id: f.plan_id || plans![0].id, delivery_weekday: f.delivery_weekday || settings.subscriptions.weekdays[0], address, payment_method: f.payment_method, notes: f.notes || null, channel: 'whatsapp' }),
+    mutationFn: () => api.post('/admin/subscriptions', { customer_id: customer!.id, plan_id: f.plan_id || plans![0].id, delivery_weekday: f.delivery_weekday || settings.subscriptions.weekdays[0], address, payment_method: f.payment_method, notes: f.notes || null, channel: 'whatsapp', greens_choice: f.greens || null }),
     onSuccess: (r) => { toast.success(`Created ${r.subscription.code}`); onCreated(r.subscription.id); },
     onError: (e) => toast.error(errMsg(e)),
   });
@@ -124,6 +125,13 @@ function NewSub({ onClose, onCreated }: { onClose: () => void; onCreated: (id: n
           <Field label="Delivery day"><Select value={f.delivery_weekday} onChange={(e) => setF({ ...f, delivery_weekday: Number(e.target.value) })}>{settings?.subscriptions.weekdays.map((d: number) => <option key={d} value={d}>{WEEKDAYS[d]}</option>)}</Select></Field>
           <Field label="Payment"><Select value={f.payment_method} onChange={(e) => setF({ ...f, payment_method: e.target.value })}>{meta?.payment_methods.map((m: string) => <option key={m} value={m}>{label(m)}</option>)}</Select></Field>
         </div>
+        <Field label="Greens" hint={greens ? `One ${greens.box_label} box each week` : undefined}>
+          <Select value={f.greens} onChange={(e) => setF({ ...f, greens: e.target.value })}>
+            <option value="rotate">Rotate weekly (a different variety each week)</option>
+            {greens?.products.map((g) => <option key={g.product_id} value={`product:${g.product_id}`}>{g.name}</option>)}
+            <option value="">Plan's default box (set in Plans)</option>
+          </Select>
+        </Field>
         <AddressFields value={address} onChange={setAddress} />
         <Field label="Notes"><Textarea value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></Field>
         <Button type="submit" loading={create.isPending} disabled={!customer}>Create (then activate when paid)</Button>

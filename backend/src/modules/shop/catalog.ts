@@ -38,7 +38,7 @@ export async function nextHarvest(varietyIds: number[], trx: Q = db) {
 export interface VariantView { id: number; label: string; weight_g: number; price: number; mrp: number | null; max_per_order: number; is_active: boolean; pack_size_id: number | null; available_qty: number; sort_order: number }
 export interface ProductView {
   id: number; slug: string; name: string; variety_id: number; variety_name: string; crop_name: string; short_description: string | null; description: string | null;
-  highlights: string[]; how_to_use: string | null; image_key: string | null; image_url: string | null; badge: string | null; is_active: boolean; is_featured: boolean; sort_order: number;
+  highlights: string[]; how_to_use: string | null; taste: string | null; good_for: string | null; image_credit: string | null; image_key: string | null; image_url: string | null; badge: string | null; is_active: boolean; is_featured: boolean; sort_order: number;
   available_g: number; in_stock: boolean; next_harvest: string | null; price_from: number | null; variants: VariantView[];
 }
 
@@ -65,7 +65,7 @@ export async function listProducts(opts: { publicOnly?: boolean; slug?: string; 
     const active = vs.filter((v) => v.is_active);
     return {
       id: p.id, slug: p.slug, name: p.name, variety_id: p.variety_id, variety_name: p.variety_name, crop_name: p.crop_name,
-      short_description: p.short_description, description: p.description, highlights: p.highlights ?? [], how_to_use: p.how_to_use,
+      short_description: p.short_description, description: p.description, highlights: p.highlights ?? [], how_to_use: p.how_to_use, taste: p.taste ?? null, good_for: p.good_for ?? null, image_credit: p.image_credit ?? null,
       image_key: p.image_key, image_url: publicUrl(p.image_key), badge: p.badge, is_active: !!p.is_active, is_featured: !!p.is_featured, sort_order: p.sort_order,
       available_g: avail, in_stock: active.some((v) => v.available_qty > 0), next_harvest: harvest.get(p.variety_id) ?? null,
       price_from: active.length ? Math.min(...active.map((v) => v.price)) : null, variants: vs,

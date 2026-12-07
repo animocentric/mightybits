@@ -26,6 +26,7 @@ const NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About us' },
   { to: '/subscriptions', label: 'Subscriptions' },
+  { to: '/health', label: 'Health note' },
   { to: '/contact', label: 'Contact us' },
 ];
 
@@ -88,6 +89,7 @@ export default function Layout() {
             <Link className="block hover:text-white" to="/contact">Contact us</Link>
             <Link className="block hover:text-white" to="/shop">Shop microgreens</Link>
             <Link className="block hover:text-white" to="/subscriptions">Weekly subscriptions</Link>
+            <Link className="block hover:text-white" to="/health">Health note</Link>
             <Link className="block hover:text-white" to="/account">My orders</Link>
           </div>
           <div className="space-y-2.5 text-sm">
@@ -98,7 +100,7 @@ export default function Layout() {
             {cfg?.store.instagram && <a className="flex gap-2 hover:text-white" href={cfg.store.instagram} target="_blank" rel="noreferrer"><AtSign className="size-4" />Instagram</a>}
           </div>
         </div>
-        <div className="border-t border-white/10 py-4 text-center text-xs text-leaf-soft/60">© {new Date().getFullYear()} MightyBits · mightybits.in</div>
+        <div className="border-t border-white/10 py-4 text-center text-xs text-leaf-soft/60">© {new Date().getFullYear()} MightyBits · Mighty in every byte. · <Link to="/credits" className="hover:text-white">Photo credits</Link></div>
       </footer>
 
       <a href={waLink(wa, 'Hi MightyBits! I have a question.')} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"

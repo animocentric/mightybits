@@ -21,7 +21,7 @@ export default function Cart() {
   const nav = useNavigate();
   if (!lines.length) return <div className="container-x py-12"><Empty title="Your cart is empty" icon={<ShoppingBag className="size-6" />}><p className="mb-4">Fresh greens are waiting.</p><Link to="/shop"><Button>Shop microgreens</Button></Link></Empty></div>;
   const q = quote.data;
-  const waText = `Hi MightyBits! I'd like to order:\n${lines.map((l) => `• ${l.name} (${l.label}) × ${l.quantity}`).join('\n')}${q ? `\nTotal: ${inr(q.total)}` : ''}`;
+  const waText = `Hi MightyBits! I'd like to order:\n\n${lines.map((l) => `• ${l.name} (${l.label}) × ${l.quantity} = ${inr(l.price * l.quantity)}`).join('\n')}\n\nEstimated total: ${inr(q?.subtotal ?? lines.reduce((a, l) => a + l.price * l.quantity, 0))} + delivery charges\n\nName:\nPhone:\nAddress:`;
   const remaining = q && q.free_delivery_above > 0 && q.delivery_fee > 0 ? q.free_delivery_above - q.subtotal : 0;
   return (
     <div className="container-x py-10">

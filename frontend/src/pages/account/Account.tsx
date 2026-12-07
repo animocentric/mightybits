@@ -104,7 +104,7 @@ export function Subscriptions() {
               <div className="rounded-xl bg-sage p-2"><p className="text-xs text-ink-soft">Ends</p><p className="font-bold">{date(s.end_date)}</p></div>
             </div>
           )}
-          <p className="text-sm text-ink-soft">Each box: {s.plan_snapshot.items.map((i: any) => `${i.product_name} ${i.label}${i.quantity > 1 ? ` × ${i.quantity}` : ''}`).join(', ')}</p>
+          <p className="text-sm text-ink-soft">Each box: {s.box_text ?? s.plan_snapshot.items.map((i: any) => `${i.product_name} ${i.label}`).join(', ')}</p>
           <div className="flex flex-wrap gap-2">
             {s.status === 'active' && <Button size="sm" variant="outline" loading={act.isPending} onClick={() => act.mutate({ id: s.id, action: 'pause' })}>Pause deliveries</Button>}
             {s.status === 'paused' && <Button size="sm" loading={act.isPending} onClick={() => act.mutate({ id: s.id, action: 'resume' })}>Resume</Button>}

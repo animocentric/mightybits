@@ -99,6 +99,7 @@ const productSchema = z.object({
   name: z.string().trim().min(2).max(160), slug: z.string().trim().max(100).optional().nullable(), variety_id: z.number().int().positive(),
   short_description: z.string().max(255).optional().nullable(), description: z.string().max(10000).optional().nullable(), highlights: z.array(z.string().max(160)).max(12).default([]),
   how_to_use: z.string().max(5000).optional().nullable(), image_key: z.string().max(255).optional().nullable(), badge: z.string().max(40).optional().nullable(),
+  taste: z.string().max(160).optional().nullable(), good_for: z.string().max(160).optional().nullable(), image_credit: z.string().max(255).optional().nullable(),
   is_active: z.boolean().default(true), is_featured: z.boolean().default(false), sort_order: z.number().int().default(0),
   variants: z.array(variantSchema).min(1, 'Add at least one size / weight').max(20),
 });
@@ -119,6 +120,7 @@ async function saveProduct(productId: number | null, body: z.infer<typeof produc
     const row = {
       name: body.name, slug, variety_id: body.variety_id, short_description: body.short_description ?? null, description: body.description ?? null,
       highlights: JSON.stringify(body.highlights.filter(Boolean)), how_to_use: body.how_to_use ?? null, image_key: body.image_key ?? null, badge: body.badge || null,
+      taste: body.taste || null, good_for: body.good_for || null, image_credit: body.image_credit || null,
       is_active: body.is_active, is_featured: body.is_featured, sort_order: body.sort_order, updated_at: new Date(),
     };
     if (productId) await trx('shop_products').where({ id: productId }).update(row);
@@ -345,7 +347,7 @@ admin.get('/subscriptions/:id', async (req, res) => {
 admin.post('/subscriptions', async (req, res) => {
   const body = z.object({
     customer_id: z.number().int().positive(), plan_id: z.number().int().positive(), delivery_weekday: z.number().int().min(1).max(7), delivery_window: z.string().max(60).optional().nullable(),
-    address: addressSchema, payment_method: z.string(), notes: z.string().max(500).optional().nullable(), channel: z.string().default('whatsapp'),
+    address: addressSchema, payment_method: z.string(), notes: z.string().max(500).optional().nullable(), channel: z.string().default('whatsapp'), greens_choice: z.string().regex(/^(rotate|product:\d+)$/).optional().nullable(),
   }).parse(req.body);
   res.status(201).json({ subscription: await createSubscription({ ...body, admin_user_id: uid(req) }) });
 });
