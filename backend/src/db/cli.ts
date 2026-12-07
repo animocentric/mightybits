@@ -23,12 +23,13 @@ try {
       await copyLiveFiles(storage, { force: has('--force-files'), log: console.log });
     }
     if (!has('--files-only')) {
-      await migrateLatest(db);
-      const s = await importLiveCatalog(db, { overwritePrices: !has('--keep-farm-prices'), hideOthers: !has('--keep-others'), updatePlansAndSettings: !has('--products-only'), log: console.log });
+      const farmOnly = has('--farm-only');
+      if (!farmOnly) await migrateLatest(db);
+      const s = await importLiveCatalog(db, { farmOnly, dryRun: has('--dry-run'), overwritePrices: !has('--keep-farm-prices'), hideOthers: !has('--keep-others'), updatePlansAndSettings: !has('--products-only'), log: console.log });
       console.log('Imported:', s);
     }
   } else {
-    console.log('Commands: migrate | rollback [--all] | seed | import-live [--files-only | --no-files] [--force-files] [--keep-farm-prices] [--keep-others] [--products-only]');
+    console.log('Commands: migrate | rollback [--all] | seed | import-live [--files-only | --no-files] [--force-files] [--keep-farm-prices] [--keep-others] [--products-only] [--farm-only] [--dry-run]');
   }
 } catch (e) {
   console.error(e);

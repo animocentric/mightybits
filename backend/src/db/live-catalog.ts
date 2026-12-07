@@ -56,6 +56,10 @@ export interface ImportOptions {
   hideOthers?: boolean;
   /** Also update plan prices and the site texts / subscription settings. */
   updatePlansAndSettings?: boolean;
+  /** Only the farm catalogue (crops, varieties, pack sizes, prices): no store tables are touched. */
+  farmOnly?: boolean;
+  /** Run everything, report, then roll back. */
+  dryRun?: boolean;
   log?: (msg: string) => void;
 }
 
@@ -90,9 +94,10 @@ async function ensureVariety(trx: Knex.Transaction, p: LiveProduct, log: (m: str
   }
   const varieties = await trx('varieties').where({ crop_id: crop.id }).select('id', 'name', 'is_active');
   const want = p.variety.toLowerCase();
+  // Reuse a variety only when it clearly is this product: same name, the preferred keyword (e.g. "pink" radish), or
+  // the crop's only variety when no keyword is set. Otherwise add the product as its own variety under the crop.
   const v = varieties.find((x: any) => String(x.name).toLowerCase() === want)
-    ?? (p.prefer ? varieties.find((x: any) => String(x.name).toLowerCase().includes(p.prefer!)) : undefined)
-    ?? varieties.find((x: any) => x.is_active);
+    ?? (p.prefer ? varieties.find((x: any) => String(x.name).toLowerCase().includes(p.prefer!)) : (varieties.length === 1 ? varieties[0] : undefined));
   if (v) {
     if (!v.is_active) await trx('varieties').where({ id: v.id }).update({ is_active: true, updated_at: new Date() });
     return v.id as number;
@@ -106,6 +111,8 @@ async function ensureVariety(trx: Knex.Transaction, p: LiveProduct, log: (m: str
  * Imports the live listing (idempotent): farm crops/varieties, pack sizes (50/100/200 g) and prices, so the
  * products show up in the farm administration app, plus the store products, sizes and photos. Returns a summary.
  */
+class DryRun extends Error {}
+
 export async function importLiveCatalog(knex: Knex, opts: ImportOptions = {}) {
   const log = opts.log ?? (() => {});
   const summary = { products_created: 0, products_updated: 0, farm_prices_set: 0, farm_prices_kept: 0, hidden: 0, plans: 0 };
@@ -121,12 +128,15 @@ export async function importLiveCatalog(knex: Knex, opts: ImportOptions = {}) {
         const existing = await trx('product_prices').where({ variety_id: varietyId, pack_size_id: packSizeId, customer_type: '' }).first();
         if (!existing) {
           await trx('product_prices').insert({ variety_id: varietyId, pack_size_id: packSizeId, customer_type: '', price: p.prices[g] });
+          log(`  + price ${p.name} ${g} g = ₹${p.prices[g]}`);
           summary.farm_prices_set++;
         } else if (opts.overwritePrices && Number(existing.price) !== p.prices[g]) {
           await trx('product_prices').where({ id: existing.id }).update({ price: p.prices[g], updated_at: new Date() });
+          log(`  ~ price ${p.name} ${g} g: ₹${Number(existing.price)} → ₹${p.prices[g]}`);
           summary.farm_prices_set++;
         } else summary.farm_prices_kept++;
       }
+      if (opts.farmOnly) continue;
       // Store product.
       const row = {
         name: p.name, variety_id: varietyId, taste: p.taste, good_for: p.goodFor, image_credit: p.credit,
@@ -157,6 +167,10 @@ export async function importLiveCatalog(knex: Knex, opts: ImportOptions = {}) {
       }
       const extra = variants.filter((x: any) => ![50, 100, 200].includes(Number(x.weight_g))).map((x: any) => x.id);
       if (extra.length) await trx('shop_variants').whereIn('id', extra).update({ is_active: false, updated_at: new Date() });
+    }
+    if (opts.farmOnly) {
+      if (opts.dryRun) throw new DryRun();
+      return;
     }
     if (opts.hideOthers) summary.hidden = await trx('shop_products').whereNotIn('id', keepIds).where({ is_active: true }).update({ is_active: false, updated_at: new Date() });
 
@@ -203,6 +217,7 @@ export async function importLiveCatalog(knex: Knex, opts: ImportOptions = {}) {
       const subs = await getShopSetting('subscriptions', trx);
       await setShopSetting('subscriptions', { ...subs, weekdays: [1, 2, 3, 4, 5, 6, 7], box_weight_g: 100 }, trx);
     }
-  });
+    if (opts.dryRun) throw new DryRun();
+  }).catch((e) => { if (!(e instanceof DryRun)) throw e; log('  (dry run: nothing was saved)'); });
   return summary;
 }
