@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fredoka', 'Nunito', ui-rounded, system-ui, sans-serif;
+  --color-cream: #ffffff;
+  --color-paper: #ffffff;
+  --color-sage: #f2f6ef;
+  --color-line: #e3e9df;
+  --color-ink: #13251a;
+  --color-ink-soft: #5d6d60;
+  --color-leaf: #03591c;
+  --color-leaf-dark: #024315;
+  --color-leaf-soft: #e3f2d3;
+  --color-lime: #8bcd09;
+  --color-sun: #f2b632;
+  --color-berry: #b42346;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-warn: #b45309;
+  --color-warn-soft: #fef3c7;
+  --color-info: #1d4ed8;
+  --color-info-soft: #dbeafe;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  body { @apply bg-cream text-ink antialiased; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.005em; }
+  input, select, textarea, button { font: inherit; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-leaf; }
+}
+
+@utility tabular { font-variant-numeric: tabular-nums; }
+@utility container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }

@@ -1,24 +1,121 @@
-# MightyBits
+# MightyBits online store (mightybits.in)
 
-Website for MightyBits microgreens: *Mighty in every byte.*
+Customer-facing shop for MightyBits microgreens: buy packs, subscribe to weekly boxes, and track orders. It also has
+a store admin for the team. It runs on **the same MySQL database as the farm administration app** (`../web_app`), so the
+two apps always agree:
 
-A static site (HTML, CSS and JavaScript only, with no build step). Open `index.html` in a browser, or host the folder on any static host (GitHub Pages, Netlify, Vercel).
+| Happens in the farm app | Effect on the website |
+|---|---|
+| A harvest is recorded (product lots) | Stock on the website goes up immediately |
+| A lot is quarantined or passes its best-before date | That stock stops being sold |
+| A batch is growing | Sold-out products show "back around ‹expected harvest date›" |
+| An order is packed, dispatched or delivered | The customer's tracking page updates |
 
-## Files
+| Happens on the website | Effect in the farm app |
+|---|---|
+| Customer checks out | A **confirmed** order (channel `website`) appears in Orders, with stock **reserved** (FIFO by best-before) |
+| Customer subscribes and payment is confirmed | A **recurring order** (subscription) is created; the farm scheduler creates each week's order |
+| WhatsApp order entered in the store admin | Order with channel `whatsapp`, same flow |
+| Payment recorded | Normal `payments` row; the order's balance updates |
 
-- `index.html`: page content (about microgreens, how we grow, order, contact)
-- `styles.css`: styling, using the brand greens from the logo
-- `script.js`: product list, cart and WhatsApp ordering
-- `assets/`: logos and favicon
+**Stack:** React 19 + TypeScript + Vite + Tailwind (storefront and admin) · Node.js / Express 5 + Knex (API) · MySQL 8 /
+MariaDB · Cloudflare R2 (images) · Resend (email OTP codes and order emails).
 
-## Changing products and prices
+```
+backend/   API: auth, catalogue, checkout, subscriptions, store admin
+frontend/  storefront (/) and store admin (/admin)
+server.js  hosting entry (serves API + built frontend on one port)
+```
 
-Edit the `PRODUCTS` list at the top of `script.js`. Each product has a name, taste notes, uses, two colours for its illustration, and a price in ₹ for each pack size (`50g`, `100g`, `200g`).
+## Website pages
 
-## How ordering works
+* `/`: brand landing page (why microgreens, our greens, how we grow, subscriptions, bulk supply), with **Shop now** buttons
+* `/about`, `/contact`: text editable in Store admin → Site settings → *About us & Contact us pages*. The contact form
+  saves to Store admin → **Messages** and emails the store email address.
+* `/shop`: the e-commerce store (products, cart, checkout); `/subscriptions`: plans; `/account`: customer orders
 
-Customers choose varieties, pack sizes and quantities, then enter their name, phone and address. Pressing **Send order on WhatsApp** opens WhatsApp with the full order already typed out to +91-8247620741. No server or payment gateway is needed.
+## Sales plans
 
-## Product photos
+* **Unit sales**: products × sizes (e.g. Sunflower 50 g / 100 g / 250 g). The website shows live stock as "packs available".
+* **Subscriptions**, seeded as:
 
-Each product card shows `assets/products/<id>.jpg`, where `<id>` is the product's `id` in `script.js`. The current photos come from Wikimedia Commons and Flickr under open licences, and their credits are listed in the site footer. To use your own photos, replace a file with a photo of the same name (about 640×480, landscape) and remove its line from the credits in `index.html`.
+| Plan | Price | Weekly deliveries |
+|---|---|---|
+| Monthly | ₹1,000 | 4 |
+| 2 Months | ₹2,000 | 8 |
+| 3 Months | ₹3,000 | 13 |
+| 6 Months | ₹5,500 | 26 |
+
+Everything is editable in **Store admin → Plans**: price, length, number of deliveries, what goes in the weekly box,
+and features. Existing subscribers keep the terms they bought (a snapshot is stored).
+
+Subscription lifecycle: customer subscribes → **pending payment** → team confirms payment in the admin (or approves
+pay-on-delivery) → **active**: a farm `recurring_orders` row is created, and the farm scheduler creates each week's
+confirmed order *N* days before delivery. When the plan is prepaid, the store's background job applies the payment to
+each weekly order, so they show as paid and delivery staff don't collect cash. Customers and staff can pause and resume.
+Paused weeks are not lost: the remaining deliveries are re-scheduled.
+
+## Accounts
+
+* **Customers**: sign up with name, email, mobile and password, then verify a 6-digit code emailed through Resend. They
+  can sign in with a password or an emailed code, and reset a forgotten password by code. Each account is linked to a
+  farm `customers` row (an existing one with the same email is re-used, e.g. a WhatsApp regular).
+* **Store admin** (`/admin`): staff sign in with their **farm-app account** (same email and password), then an emailed
+  code (`ADMIN_OTP_REQUIRED=true`). Access needs the farm permission `orders.manage` (admins and managers have it).
+  Recording payments needs `payments.manage`; changing site settings needs `settings.manage`.
+
+## Store admin features
+
+Dashboard · Orders (filter, search, next-step buttons) · **Shipments** (orders due on a day, grouped by stage: reserve →
+pack → dispatch → delivered, with call/WhatsApp links) · order detail (reserved lots, history, payments, reschedule,
+customer-facing tracking note, cancel) · **new WhatsApp/phone order** · Subscriptions (activate, mark paid, pause,
+resume, cancel, create for WhatsApp customers) · Products (sizes, weights, prices, MRP, max per order, photo to R2,
+featured, hidden) · Plans · Harvest stock (read-only lots) · Customers (block/unblock) · Site settings (brand, WhatsApp
+number, home-page text and photo, delivery days, time slots, fee, free-delivery threshold, PIN codes, payment options
+and UPI ID, subscription delivery days).
+
+Packing from the store admin converts reservations into sales and consumes the packaging item and label linked to the
+pack size, exactly like the farm app (see `backend/src/lib/farm.ts`). Lot-tracked packaging must be packed in the farm
+app, because it asks which lot to use.
+
+## Running locally
+
+Requirements: Node.js 22+, and the farm app's database (start the farm app once so its migrations run).
+
+```bash
+cd backend
+cp ../.env.example .env        # set DB_* to the farm app's values
+npm install
+npm run seed                   # creates shop_* tables, products from your varieties, and the 4 plans
+npm run dev                    # API on http://localhost:4100
+
+cd ../frontend
+npm install
+npm run dev                    # http://localhost:5174 (storefront), http://localhost:5174/admin (store admin)
+```
+
+Without `RESEND_API_KEY`, emails (including OTP codes) are printed in the API console.
+
+The store's migrations only **add** `shop_*` tables and keep their own history table (`shop_knex_migrations`).
+They never alter farm tables.
+
+## Deploying (e.g. Hostinger Node.js app on mightybits.in)
+
+Same pattern as the farm app: one Node app that serves the API and the built site.
+
+| Setting | Value |
+|---|---|
+| Root directory | this folder (contains `server.js`) |
+| Build command | `npm run build` |
+| Entry file | `server.js` |
+| Node.js | 22.x |
+
+Environment: see `.env.example`. In production set `NODE_ENV=production`, `APP_URL=https://mightybits.in`,
+`TRUST_PROXY=true`, the **same `DB_*` as the farm app**, a random `OTP_SECRET`, `RESEND_API_KEY` (and verify the
+mightybits.in domain in Resend), and the R2 variables. The farm app must keep running, because its scheduler creates the weekly
+subscription orders.
+
+## Payments
+
+There is no online card gateway yet. Checkout offers cash on delivery and UPI (customer pays to the UPI ID set in
+Settings; staff record the payment). A gateway such as Razorpay can be added later as another payment method.
