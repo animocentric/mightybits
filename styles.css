@@ -386,3 +386,114 @@ p { margin: 0; }
   .brand-name { font-size: 1.2rem; }
   .contact-value { font-size: 1.3rem; }
 }
+
+/* ---------- QR order page (order.html) ---------- */
+.quick-page { background: var(--cream); min-height: 100vh; display: flex; flex-direction: column; }
+.quick-main { flex: 1; padding: 32px 0 56px; }
+.quick-all { margin-left: auto; font-weight: 800; color: var(--green-800); text-decoration: none; }
+.quick-all:hover { color: var(--green-600); }
+.quick-card {
+  display: grid; grid-template-columns: 1fr 1fr; max-width: 980px; margin-inline: auto;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow);
+}
+.quick-card[hidden], .quick-pick[hidden] { display: none; }
+.quick-art { background: var(--lime-soft); }
+.quick-art img { width: 100%; height: 100%; object-fit: cover; }
+.quick-body.order-form { margin: 0; padding: 28px; border-top: 0; gap: 14px; }
+.quick-head { display: grid; gap: 6px; }
+.quick-head .eyebrow { margin-bottom: 0; }
+.quick-head h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); font-weight: 900; }
+.quick-field { border: 0; margin: 0; padding: 0; }
+.quick-field legend, .quick-label { font-weight: 700; font-size: .92rem; padding: 0; }
+.quick-field .size-option span small { display: block; font-size: .8rem; font-weight: 700; opacity: .85; }
+.quick-qty { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.quick-body .stepper input { width: 48px; padding: 0; border: 0; border-radius: 0; }
+.quick-body .cart-total { padding: 4px 0; border-top: 1px dashed var(--line); padding-top: 12px; }
+
+.quick-pick { max-width: 980px; margin-inline: auto; }
+.quick-pick-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.quick-pick-item {
+  display: flex; flex-direction: column; text-decoration: none; overflow: hidden;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.quick-pick-item:hover { box-shadow: var(--shadow); }
+.quick-pick-item img { aspect-ratio: 4 / 3; object-fit: cover; }
+.quick-pick-item span { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 12px 14px; }
+.quick-pick-item strong { color: var(--green-800); }
+.quick-pick-item small { color: var(--muted); font-weight: 700; }
+
+@media (max-width: 760px) {
+  .quick-main { padding: 0 0 40px; }
+  .quick-main > .container { width: 100%; }
+  .quick-card { grid-template-columns: 1fr; border-radius: 0; border-inline: 0; }
+  .quick-art { aspect-ratio: 16 / 9; }
+  .quick-body.order-form { padding: 22px 20px; }
+  .quick-pick { padding: 28px 20px 0; }
+}
+
+/* ---------- order links & QR codes (qr.html) ---------- */
+.qr-page { background: var(--cream); }
+.btn-sm { padding: 6px 14px; font-size: .85rem; border-width: 2px; }
+.qr-tools { padding: 32px 0 56px; display: grid; gap: 28px; max-width: 900px; }
+.qr-intro h1 { font-size: clamp(1.7rem, 4vw, 2.2rem); font-weight: 900; }
+.qr-intro p { color: var(--muted); margin-top: 6px; }
+
+.qr-maker {
+  display: grid; gap: 16px; padding: 24px;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.qr-select { display: grid; gap: 4px; font-weight: 700; font-size: .92rem; }
+.qr-select select, .qr-panel input {
+  font: 700 1rem var(--font); color: var(--ink); width: 100%;
+  padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--white);
+}
+.qr-select select:focus, .qr-panel input:focus { outline: none; border-color: var(--green-600); }
+.qr-tabs { display: inline-flex; width: max-content; padding: 4px; gap: 4px; border-radius: 999px; background: var(--lime-soft); }
+.qr-tabs button {
+  border: 0; background: transparent; padding: 8px 22px; border-radius: 999px; cursor: pointer;
+  font: 800 .95rem var(--font); color: var(--green-800);
+}
+.qr-tabs button[aria-selected="true"] { background: var(--green-800); color: var(--white); }
+.qr-panel { display: grid; gap: 14px; justify-items: start; }
+.qr-panel[hidden] { display: none; }
+.qr-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.qr-preview { width: 240px; height: 240px; padding: 8px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+.qr-status { font-weight: 700; color: var(--green-600); min-height: 1.4em; }
+
+.qr-all-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.qr-all-head h2 { font-size: 1.4rem; font-weight: 900; }
+.qr-links { list-style: none; margin: 0; padding: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+.qr-links li { display: grid; grid-template-columns: 150px 1fr auto; gap: 6px 14px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); }
+.qr-links li:first-child { border-top: 0; }
+.qr-links strong { color: var(--green-800); }
+.qr-link-url { color: var(--muted); font-size: .88rem; word-break: break-all; }
+.qr-link-actions { display: flex; gap: 6px; }
+.qr-note { color: var(--muted); font-size: .88rem; margin-top: 10px; }
+@media (max-width: 640px) {
+  .qr-links li { grid-template-columns: 1fr; }
+  .qr-maker { padding: 18px; }
+}
+
+/* print cards: hidden on screen, the only thing printed */
+.qr-sheet { display: none; }
+.qr-card {
+  width: 90mm; height: 92mm; padding: 6mm; background: var(--white);
+  border: 1px dashed #b9c8b4; display: flex; flex-direction: column; align-items: center; text-align: center;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.qr-brand { display: flex; align-items: center; gap: 6px; font-weight: 900; color: var(--green-800); font-size: 1rem; }
+.qr-brand img { width: 26px; }
+.qr-card h2 { font-size: 1.5rem; font-weight: 900; margin-top: 2mm; }
+.qr-taste { color: var(--muted); font-size: .8rem; font-weight: 600; }
+.qr-code { width: 44mm; height: 44mm; margin: 2mm 0; }
+.qr-cta { font-weight: 900; color: var(--green-800); font-size: .95rem; }
+.qr-url { color: var(--muted); font-size: .62rem; margin-top: auto; word-break: break-all; }
+
+@media print {
+  @page { size: A4; margin: 10mm; }
+  .qr-page { background: none; }
+  .qr-tools { display: none; }
+  .qr-sheet { display: grid; grid-template-columns: repeat(2, 90mm); justify-content: center; }
+  .qr-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

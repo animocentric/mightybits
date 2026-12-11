@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order links &amp; QR codes — MightyBits</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+</head>
+<body class="qr-page">
+
+  <div class="container qr-tools">
+    <div class="qr-intro">
+      <h1>Order links &amp; QR codes</h1>
+      <p>Pick a microgreen, then get its order link to send or paste, or its QR code to print. Both open the same order page with that microgreen already filled in.</p>
+    </div>
+
+    <!-- Single product: link or QR -->
+    <section class="qr-maker">
+      <label class="qr-select">Microgreen
+        <select id="mk-product"></select>
+      </label>
+
+      <div class="qr-tabs" role="tablist" aria-label="What to make">
+        <button type="button" role="tab" id="tab-link" aria-controls="panel-link" aria-selected="true">Link</button>
+        <button type="button" role="tab" id="tab-qr" aria-controls="panel-qr" aria-selected="false">QR code</button>
+      </div>
+
+      <div class="qr-panel" id="panel-link" role="tabpanel" aria-labelledby="tab-link">
+        <input type="text" id="mk-link" readonly aria-label="Order link" />
+        <div class="qr-actions">
+          <button type="button" class="btn btn-primary" id="mk-copy">Copy link</button>
+          <a class="btn btn-whatsapp" id="mk-wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+          <a class="btn btn-ghost" id="mk-open" href="#" target="_blank" rel="noopener">Open page</a>
+        </div>
+      </div>
+
+      <div class="qr-panel" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" hidden>
+        <img id="mk-qr" class="qr-preview" src="" alt="" width="240" height="240" />
+        <div class="qr-actions">
+          <button type="button" class="btn btn-primary" id="mk-png">Download PNG</button>
+          <a class="btn btn-ghost" id="mk-svg" href="#" download>Download SVG (for print)</a>
+        </div>
+      </div>
+      <p class="qr-status" id="mk-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- All products -->
+    <section class="qr-all">
+      <div class="qr-all-head">
+        <h2>All microgreens</h2>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print all QR cards</button>
+      </div>
+      <ul class="qr-links" id="qr-links"></ul>
+      <p class="qr-note">Printing gives one card per microgreen, six to an A4 page. Cut along the dashed lines.</p>
+    </section>
+  </div>
+
+  <main class="qr-sheet" id="qr-sheet"><!-- print cards, filled by qr.js --></main>
+
+  <script src="products.js?v=9"></script>
+  <script src="qr.js?v=9"></script>
+</body>
+</html>

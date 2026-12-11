@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order microgreens — MightyBits</title>
+  <meta name="description" content="Order fresh MightyBits microgreens on WhatsApp." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+</head>
+<body class="quick-page">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="MightyBits home">
+        <img src="assets/logo-mark.png" alt="" class="brand-mark" />
+        <span class="brand-name">MightyBits</span>
+      </a>
+      <a href="index.html#shop" class="quick-all">All microgreens</a>
+    </div>
+  </header>
+
+  <main class="quick-main">
+    <div class="container">
+
+      <!-- Shown when the link names a product (order.html?item=<id>) -->
+      <article class="quick-card" id="quick-card" hidden>
+        <div class="quick-art"><img id="q-img" src="" alt="" width="640" height="480" /></div>
+
+        <form class="quick-body order-form" id="quick-form" novalidate>
+          <div class="quick-head">
+            <p class="eyebrow">Order fresh</p>
+            <h1 id="q-name"></h1>
+            <p class="product-taste" id="q-taste"></p>
+            <p class="product-use"><span>Great for:</span> <span id="q-use"></span></p>
+          </div>
+
+          <fieldset class="quick-field">
+            <legend>Pack size</legend>
+            <div class="size-group" id="q-sizes"></div>
+          </fieldset>
+
+          <div class="quick-qty">
+            <span class="quick-label" id="qty-label">Number of packs</span>
+            <div class="stepper" aria-labelledby="qty-label">
+              <button type="button" data-step="-1" aria-label="Decrease quantity">−</button>
+              <input type="number" name="qty" min="1" max="50" value="1" aria-label="Number of packs" id="q-qty" />
+              <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="cart-total">
+            <span>Estimated total <span class="optional">(delivery extra)</span></span>
+            <strong id="q-total">₹0</strong>
+          </div>
+
+          <label>Your name
+            <input type="text" name="name" required autocomplete="name" />
+          </label>
+          <label>Phone number
+            <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" />
+          </label>
+          <label>Delivery address
+            <textarea name="address" rows="3" required autocomplete="street-address"></textarea>
+          </label>
+          <label>Notes <span class="optional">(optional)</span>
+            <input type="text" name="notes" placeholder="Preferred delivery day, time, etc." />
+          </label>
+
+          <p class="form-error" id="q-error" role="alert"></p>
+          <a href="https://wa.me/918247620741" id="q-send" class="btn btn-whatsapp btn-block" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+            Send order on WhatsApp
+          </a>
+          <p class="form-hint">Delivery charges are extra and depend on your location. We'll confirm availability, the delivery charge and delivery time on WhatsApp. Please read our <a href="index.html#health">health note</a> before ordering.</p>
+        </form>
+      </article>
+
+      <!-- Shown when the link has no product or an unknown one -->
+      <section class="quick-pick" id="quick-pick" hidden>
+        <div class="section-head">
+          <p class="eyebrow">Order fresh</p>
+          <h1>Which microgreens would you like?</h1>
+          <p class="section-sub">Tap a variety to order it on WhatsApp.</p>
+        </div>
+        <ul class="quick-pick-list" id="quick-pick-list"></ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand brand-footer">
+        <img src="assets/logo-mark.png" alt="" class="brand-mark" />
+        <span class="brand-name">MightyBits</span>
+      </div>
+      <p>Mighty in every byte.</p>
+      <p><a href="index.html">mightybits.in</a> · <a href="tel:+918247620741">+91-8247620741</a></p>
+    </div>
+  </footer>
+
+  <script src="products.js?v=9"></script>
+  <script src="order.js?v=9"></script>
+</body>
+</html>
