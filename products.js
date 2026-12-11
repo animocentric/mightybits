@@ -73,6 +73,20 @@ const PRODUCTS = [
     prices: { "50g": 165, "100g": 299, "200g": 510 },
   },
   {
+    id: "redcabbage",
+    name: "Red Cabbage",
+    taste: "Mild, crunchy, a little peppery",
+    goodFor: "Salads, slaws, garnish",
+    prices: { "50g": 165, "100g": 299, "200g": 510 },
+  },
+  {
+    id: "beetroot",
+    name: "Beetroot",
+    taste: "Earthy, sweet, bright red stems",
+    goodFor: "Salads, bowls, garnish",
+    prices: { "50g": 165, "100g": 299, "200g": 510 },
+  },
+  {
     id: "wheatgrass",
     name: "Wheatgrass",
     taste: "Grassy, fresh, sweet finish",
@@ -96,5 +110,8 @@ const STORAGE_KEY = "mightybits-cart-v1";
 const $ = (sel, root = document) => root.querySelector(sel);
 const rupees = (n) => "₹" + n.toLocaleString("en-IN");
 const productById = (id) => PRODUCTS.find((p) => p.id === id);
+// Shown instead of a product photo that is missing (until assets/products/<id>.jpg is added).
+const PHOTO_FALLBACK = "assets/logo-mark.png";
+const photoFallback = (img) => { img.onerror = null; img.src = PHOTO_FALLBACK; img.classList.add("img-fallback"); };
 const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

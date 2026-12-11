@@ -24,6 +24,7 @@ else showPicker();
 function showProduct(p) {
   document.title = `Order ${p.name} microgreens — MightyBits`;
   $("#quick-card").hidden = false;
+  $("#q-img").onerror = () => photoFallback($("#q-img"));
   $("#q-img").src = `assets/products/${p.id}.jpg`;
   $("#q-img").alt = `${p.name} microgreens`;
   $("#q-name").textContent = p.name;
@@ -106,7 +107,7 @@ function showPicker() {
   $("#quick-pick-list").innerHTML = PRODUCTS.map((p) => `
     <li>
       <a href="order.html?item=${encodeURIComponent(p.id)}" class="quick-pick-item">
-        <img src="assets/products/${p.id}.jpg" alt="" width="640" height="480" loading="lazy" />
+        <img src="assets/products/${p.id}.jpg" alt="" width="640" height="480" loading="lazy" onerror="photoFallback(this)" />
         <span><strong>${escapeHtml(p.name)}</strong><small>from ${rupees(p.prices["50g"])}</small></span>
       </a>
     </li>`).join("");

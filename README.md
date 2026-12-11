@@ -25,7 +25,7 @@ Customers choose varieties, pack sizes and quantities, then enter their name, ph
 
 ## Product photos
 
-Each product card shows `assets/products/<id>.jpg`, where `<id>` is the product's `id` in `products.js`. The current photos come from Wikimedia Commons and Flickr under open licences, and their credits are listed in the site footer. To use your own photos, replace a file with a photo of the same name (about 640×480, landscape) and remove its line from the credits in `index.html`.
+Each product card shows `assets/products/<id>.jpg`, where `<id>` is the product's `id` in `products.js`. The current photos come from Wikimedia Commons and Flickr under open licences, and their credits are listed in the site footer. Until a product has a photo, its card shows the MightyBits logo instead. To use your own photos, replace a file with a photo of the same name (about 640×480, landscape) and remove its line from the credits in `index.html`.
 
 ## QR codes for each product
 

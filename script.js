@@ -46,7 +46,7 @@ function renderProducts() {
   const grid = $("#product-grid");
   grid.innerHTML = PRODUCTS.map((p) => `
     <article class="product" data-id="${p.id}">
-      <div class="product-art"><img src="assets/products/${p.id}.jpg" alt="${escapeHtml(p.name)} microgreens" width="640" height="480" loading="lazy" /></div>
+      <div class="product-art"><img src="assets/products/${p.id}.jpg" alt="${escapeHtml(p.name)} microgreens" width="640" height="480" loading="lazy" onerror="photoFallback(this)" /></div>
       <div class="product-body">
         <h3>${escapeHtml(p.name)}</h3>
         <p class="product-taste">${escapeHtml(p.taste)}</p>
