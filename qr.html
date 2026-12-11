@@ -43,7 +43,7 @@
         <img id="mk-qr" class="qr-preview" src="" alt="" width="240" height="240" />
         <div class="qr-actions">
           <button type="button" class="btn btn-primary" id="mk-png">Download PNG</button>
-          <a class="btn btn-ghost" id="mk-svg" href="#" download>Download SVG (for print)</a>
+          <button type="button" class="btn btn-ghost" id="mk-svg">Download SVG (for print)</button>
         </div>
       </div>
       <p class="qr-status" id="mk-status" role="status" aria-live="polite"></p>
@@ -63,6 +63,7 @@
   <main class="qr-sheet" id="qr-sheet"><!-- print cards, filled by qr.js --></main>
 
   <script src="products.js?v=9"></script>
+  <script src="vendor/qrcode.js?v=9"></script>
   <script src="qr.js?v=9"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
 const WHATSAPP_NUMBER = "918247620741"; // +91-8247620741, digits only
 
 // Live site address, used for each product's order link and QR code.
-// If this changes, also change BASE_URL in tools/make_qr.py and run it again.
+// Links and QR codes are built from it, so changing it updates them all.
 const SITE_URL = "https://mightybits.in/";
 const orderLink = (id) => `${SITE_URL}order.html?item=${encodeURIComponent(id)}`;
 

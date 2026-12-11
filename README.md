@@ -12,7 +12,7 @@ A static site (HTML, CSS and JavaScript only, with no build step). Open `index.h
 - `script.js`: cart, subscription and WhatsApp ordering on the main page
 - `order.html` + `order.js`: one-product order page opened by the printed QR codes
 - `qr.html` + `qr.js`: get any product's order link or QR code, or print all QR cards
-- `tools/make_qr.py`: makes the QR code images in `assets/qr/`
+- `vendor/qrcode.js`: QR code generator (qrcode-generator by Kazuhiko Arase, MIT licence), used by `qr.html`
 - `assets/`: logos and favicon
 
 ## Changing products and prices
@@ -37,6 +37,6 @@ Open `https://mightybits.in/qr.html` and choose a microgreen. Then:
 - **QR code**: download the code as a PNG (to send on WhatsApp or social media) or an SVG (for sharp printing).
 - **All microgreens**: a list of every link with copy buttons, and **Print all QR cards** for six cards per A4 page.
 
-The live address is `SITE_URL` in `products.js`; if it changes, change `BASE_URL` in `tools/make_qr.py` too.
+The live address is `SITE_URL` in `products.js`. All links and QR codes are built from it.
 
-The QR images in `assets/qr/` are made from the product ids in `products.js`. After adding a product or changing an id, run `python3 tools/make_qr.py` (it needs `pip install qrcode`) and upload the new files. Changing a price or a product name does not change the codes, so codes you have already printed keep working.
+QR codes are drawn in the browser from the product ids in `products.js`, so a new product gets its link and QR code automatically, with nothing to install or run. Changing a price or a product name does not change the codes, so codes you have already printed keep working. Changing a product's `id` changes its link, so reprint that product's code.
