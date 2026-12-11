@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    // Opened as /kios (no slash)? Move to /kios/ so the relative paths below work.
+    if (/\/kios$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>MightyBits Kiosk</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#04461a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="kiosk.css?v=1" />
+</head>
+<body>
+
+  <header class="k-top">
+    <div class="k-brand">
+      <img src="../assets/logo-mark.png" alt="" />
+      <div>
+        <strong>MightyBits</strong>
+        <span>Fresh microgreens · Mighty in every byte</span>
+      </div>
+    </div>
+    <div class="k-top-actions">
+      <button type="button" class="k-chip" id="k-restart" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Start over
+      </button>
+      <button type="button" class="k-chip k-chip-icon" id="k-fullscreen" aria-label="Full screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="k-main">
+
+    <!-- 1. Browse -->
+    <section class="k-screen" id="screen-browse" data-screen="browse">
+      <div class="k-hero">
+        <h1>Tap a microgreen to start</h1>
+        <p>Harvested fresh. Choose a pack size, add as many as you like, then send your order on WhatsApp.</p>
+      </div>
+      <div class="k-grid" id="k-grid"></div>
+    </section>
+
+    <!-- 2. Checkout -->
+    <section class="k-screen" id="screen-checkout" data-screen="checkout" hidden>
+      <button type="button" class="k-back" data-go="browse">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Add more
+      </button>
+      <div class="k-checkout">
+        <div class="k-panel">
+          <h2>Your order</h2>
+          <ul class="k-lines" id="k-lines"></ul>
+          <div class="k-total">
+            <span>Estimated total</span>
+            <strong id="k-total">₹0</strong>
+          </div>
+          <p class="k-muted" id="k-total-note">Delivery charges are extra and depend on your location.</p>
+        </div>
+
+        <form class="k-panel k-form" id="k-form" novalidate autocomplete="off">
+          <h2>Your details</h2>
+          <div class="k-toggle" role="radiogroup" aria-label="How would you like it?">
+            <label><input type="radio" name="mode" value="pickup" checked /><span>Pick up here</span></label>
+            <label><input type="radio" name="mode" value="delivery" /><span>Home delivery</span></label>
+          </div>
+          <label class="k-field">Your name
+            <input type="text" name="name" autocomplete="off" enterkeyhint="next" />
+          </label>
+          <label class="k-field">Phone number
+            <input type="tel" name="phone" inputmode="tel" autocomplete="off" enterkeyhint="next" />
+          </label>
+          <label class="k-field" id="k-address-field" hidden>Delivery address
+            <textarea name="address" rows="3" autocomplete="off"></textarea>
+          </label>
+          <label class="k-field">Notes <span class="k-muted">(optional)</span>
+            <input type="text" name="notes" autocomplete="off" placeholder="Delivery day, time, etc." enterkeyhint="done" />
+          </label>
+          <p class="k-error" id="k-error" role="alert"></p>
+          <button type="submit" class="k-btn k-btn-primary k-btn-xl">Continue to send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. Send -->
+    <section class="k-screen" id="screen-send" data-screen="send" hidden>
+      <button type="button" class="k-back" data-go="checkout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Edit order
+      </button>
+      <div class="k-send">
+        <div class="k-panel k-send-qr">
+          <h2>Send from your phone</h2>
+          <p class="k-muted">Open your phone camera and scan. WhatsApp opens with your order typed in. Just press send.</p>
+          <div class="k-qr" id="k-qr"></div>
+        </div>
+        <div class="k-panel k-send-tab">
+          <h2>Or send from this tablet</h2>
+          <p class="k-muted">We'll get your order on WhatsApp and confirm it with you on your phone number.</p>
+          <pre class="k-summary" id="k-summary"></pre>
+          <a class="k-btn k-btn-whatsapp k-btn-xl" id="k-wa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+            Send on WhatsApp
+          </a>
+          <button type="button" class="k-btn k-btn-ghost k-btn-xl" id="k-done">I've sent my order</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Thank you -->
+    <section class="k-screen k-thanks" id="screen-thanks" data-screen="thanks" hidden>
+      <div class="k-thanks-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h1>Thank you!</h1>
+      <p>We'll confirm your order on WhatsApp shortly.</p>
+      <button type="button" class="k-btn k-btn-primary k-btn-xl" id="k-new">Start a new order</button>
+      <p class="k-muted" id="k-thanks-count"></p>
+    </section>
+  </main>
+
+  <!-- Cart bar -->
+  <div class="k-cartbar" id="k-cartbar" hidden>
+    <div class="k-cartbar-info">
+      <span class="k-cartbar-count" id="k-cart-count">0</span>
+      <div>
+        <strong id="k-cart-total">₹0</strong>
+        <span id="k-cart-label">in your order</span>
+      </div>
+    </div>
+    <button type="button" class="k-btn k-btn-lime k-btn-xl" data-go="checkout">
+      Review order
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <!-- Product sheet -->
+  <div class="k-overlay" id="k-sheet" hidden>
+    <div class="k-sheet" role="dialog" aria-modal="true" aria-labelledby="k-sheet-name">
+      <button type="button" class="k-close" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="k-sheet-art"><img id="k-sheet-img" src="" alt="" /></div>
+      <div class="k-sheet-body">
+        <h2 id="k-sheet-name"></h2>
+        <p class="k-sheet-taste" id="k-sheet-taste"></p>
+        <p class="k-muted" id="k-sheet-use"></p>
+
+        <p class="k-label">Pack size</p>
+        <div class="k-sizes" id="k-sheet-sizes" role="radiogroup" aria-label="Pack size"></div>
+
+        <p class="k-label">How many packs?</p>
+        <div class="k-stepper k-stepper-lg">
+          <button type="button" data-sheet-step="-1" aria-label="Fewer">−</button>
+          <output id="k-sheet-qty">1</output>
+          <button type="button" data-sheet-step="1" aria-label="More">+</button>
+        </div>
+
+        <button type="button" class="k-btn k-btn-primary k-btn-xl k-sheet-add" id="k-sheet-add">Add to order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Idle prompt -->
+  <div class="k-overlay" id="k-idle" hidden>
+    <div class="k-dialog" role="alertdialog" aria-modal="true" aria-labelledby="k-idle-title">
+      <h2 id="k-idle-title">Are you still there?</h2>
+      <p>This order will be cleared in <strong id="k-idle-count">20</strong> seconds.</p>
+      <button type="button" class="k-btn k-btn-primary k-btn-xl" id="k-idle-stay">I'm still here</button>
+    </div>
+  </div>
+
+  <div class="k-toast" id="k-toast" role="status" aria-live="polite"></div>
+
+  <script src="../products.js?v=10"></script>
+  <script src="../vendor/qrcode.js?v=10"></script>
+  <script src="kiosk.js?v=1"></script>
+</body>
+</html>

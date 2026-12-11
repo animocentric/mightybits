@@ -40,3 +40,16 @@ Open `https://mightybits.in/qr.html` and choose a microgreen. Then:
 The live address is `SITE_URL` in `products.js`. All links and QR codes are built from it.
 
 QR codes are drawn in the browser from the product ids in `products.js`, so a new product gets its link and QR code automatically, with nothing to install or run. Changing a price or a product name does not change the codes, so codes you have already printed keep working. Changing a product's `id` changes its link, so reprint that product's code.
+
+## In-store kiosk (mightybits.in/kios)
+
+`kios/` is a touch-screen ordering page for a shop tablet, at `https://mightybits.in/kios`. It uses the same products and prices as the website (`products.js`).
+
+1. The customer taps a microgreen, picks the pack size and number of packs, and adds it to the order.
+2. **Review order** shows the order with +/− buttons. The customer chooses **Pick up here** or **Home delivery** and enters their name and phone number, plus the address for delivery.
+3. To send, the customer either scans the QR code with their own phone, which opens WhatsApp on their phone with the order typed in, or taps **Send on WhatsApp** on the tablet.
+4. A thank-you screen then returns to the start after 15 seconds.
+
+Nothing is saved on the tablet. If the kiosk is left with an order in progress and nobody touches it for 90 seconds, it asks "Are you still there?", then clears the order after 20 more seconds. **Start over** (top right) clears it at once.
+
+Setting up the tablet: open `https://mightybits.in/kios` in Chrome, choose **Add to Home screen** from the menu, and open it from the new icon. It runs full screen, without the browser bar. Or tap the full-screen button at the top right. To stop customers leaving the kiosk, turn on Android's **App pinning** (Settings → Security), or **Guided Access** on an iPad.
